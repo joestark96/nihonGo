@@ -76,7 +76,9 @@ html.dark ion-content {
 /* TEMAS DE CULTURA JAPONESA (和風テーマ)                    */
 /* ========================================================= */
 html[data-app-theme] body,
-html[data-app-theme] ion-app {
+html[data-app-theme] ion-app,
+html[data-app-theme] .bg-gray-50,
+html.dark[data-app-theme] .dark\:bg-\[\#131f24\] {
   background-color: var(--theme-bg) !important;
 }
 
@@ -84,8 +86,41 @@ html[data-app-theme] ion-content {
   --background: var(--theme-bg) !important;
 }
 
+/* Cards, Header & BottomNav surfaces */
+html[data-app-theme] .bg-white,
+html[data-app-theme] .bg-white\/95,
+html.dark[data-app-theme] .dark\:bg-\[\#18272e\],
+html.dark[data-app-theme] .dark\:bg-\[\#1a2930\],
+html.dark[data-app-theme] .dark\:bg-\[\#131f24\]\/95 {
+  background-color: var(--theme-surface) !important;
+}
+
+/* Secondary / inner panels */
+html[data-app-theme] .bg-duo-gray-100,
+html[data-app-theme] .bg-gray-100,
+html.dark[data-app-theme] .dark\:bg-\[\#233741\] {
+  background-color: var(--theme-surface-alt) !important;
+}
+
+/* Borders */
+html[data-app-theme] .border-duo-gray-200,
+html[data-app-theme] .border-duo-gray-300,
+html[data-app-theme] .border-gray-200,
+html.dark[data-app-theme] .dark\:border-\[\#283842\],
+html.dark[data-app-theme] .dark\:border-\[\#2c3f49\] {
+  border-color: var(--theme-border) !important;
+}
+
+/* Primary & Secondary Accents */
 html[data-app-theme] .bg-duo-green {
   background-color: var(--theme-accent) !important;
+}
+html[data-app-theme] .bg-duo-green-dark {
+  background-color: var(--theme-accent-dark) !important;
+}
+html[data-app-theme] .bg-duo-green\/10,
+html[data-app-theme] .bg-duo-green\/15 {
+  background-color: var(--theme-accent-tint) !important;
 }
 html[data-app-theme] .text-duo-green {
   color: var(--theme-accent) !important;
@@ -93,8 +128,16 @@ html[data-app-theme] .text-duo-green {
 html[data-app-theme] .border-duo-green {
   border-color: var(--theme-accent) !important;
 }
+
 html[data-app-theme] .bg-duo-blue {
   background-color: var(--theme-secondary) !important;
+}
+html[data-app-theme] .bg-duo-blue-dark {
+  background-color: var(--theme-secondary-dark) !important;
+}
+html[data-app-theme] .bg-duo-blue\/10,
+html[data-app-theme] .bg-duo-blue\/15 {
+  background-color: var(--theme-secondary-tint) !important;
 }
 html[data-app-theme] .text-duo-blue {
   color: var(--theme-secondary) !important;
@@ -105,60 +148,130 @@ html[data-app-theme] .border-duo-blue {
 
 /* 🌸 Primavera Sakura */
 html[data-app-theme="sakura"] {
-  --theme-bg: #fff5f8;
-  --theme-accent: #ec4899;
+  --theme-bg: #fff0f5;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #ffe4ee;
+  --theme-border: #fbcfe8;
+  --theme-accent: #db2777;
+  --theme-accent-dark: #be185d;
+  --theme-accent-tint: rgba(219, 39, 119, 0.14);
   --theme-secondary: #f43f5e;
+  --theme-secondary-dark: #e11d48;
+  --theme-secondary-tint: rgba(244, 63, 94, 0.14);
 }
 html.dark[data-app-theme="sakura"] {
-  --theme-bg: #1f1219;
+  --theme-bg: #1c1018;
+  --theme-surface: #281722;
+  --theme-surface-alt: #361e2e;
+  --theme-border: #4a253a;
   --theme-accent: #f472b6;
+  --theme-accent-dark: #ec4899;
+  --theme-accent-tint: rgba(244, 114, 182, 0.16);
   --theme-secondary: #fb7185;
+  --theme-secondary-dark: #f43f5e;
+  --theme-secondary-tint: rgba(251, 113, 133, 0.16);
 }
 
 /* 🍵 Jardín Matcha */
 html[data-app-theme="matcha"] {
-  --theme-bg: #f3faf5;
-  --theme-accent: #10b981;
+  --theme-bg: #eef7f0;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #dff2e4;
+  --theme-border: #bbf7d0;
+  --theme-accent: #059669;
+  --theme-accent-dark: #047857;
+  --theme-accent-tint: rgba(5, 150, 105, 0.14);
   --theme-secondary: #65a30d;
+  --theme-secondary-dark: #4d7c0f;
+  --theme-secondary-tint: rgba(101, 163, 13, 0.14);
 }
 html.dark[data-app-theme="matcha"] {
-  --theme-bg: #0f1f19;
+  --theme-bg: #0d1c15;
+  --theme-surface: #152a20;
+  --theme-surface-alt: #1d382b;
+  --theme-border: #244736;
   --theme-accent: #34d399;
+  --theme-accent-dark: #10b981;
+  --theme-accent-tint: rgba(52, 211, 153, 0.16);
   --theme-secondary: #a3e635;
+  --theme-secondary-dark: #84cc16;
+  --theme-secondary-tint: rgba(163, 230, 53, 0.16);
 }
 
 /* 🦊 Santuario Kitsune */
 html[data-app-theme="kitsune"] {
-  --theme-bg: #fff7f5;
-  --theme-accent: #ef4444;
-  --theme-secondary: #f59e0b;
+  --theme-bg: #fff3ef;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #ffe4dc;
+  --theme-border: #fecaca;
+  --theme-accent: #dc2626;
+  --theme-accent-dark: #b91c1c;
+  --theme-accent-tint: rgba(220, 38, 38, 0.14);
+  --theme-secondary: #d97706;
+  --theme-secondary-dark: #b45309;
+  --theme-secondary-tint: rgba(217, 119, 6, 0.14);
 }
 html.dark[data-app-theme="kitsune"] {
-  --theme-bg: #211212;
+  --theme-bg: #1e1010;
+  --theme-surface: #2b1717;
+  --theme-surface-alt: #391f1f;
+  --theme-border: #4c2424;
   --theme-accent: #f87171;
+  --theme-accent-dark: #ef4444;
+  --theme-accent-tint: rgba(248, 113, 113, 0.16);
   --theme-secondary: #fbbf24;
+  --theme-secondary-dark: #f59e0b;
+  --theme-secondary-tint: rgba(251, 191, 36, 0.16);
 }
 
 /* 🌊 Ola Ukiyo-e (Aizome) */
 html[data-app-theme="indigo"] {
-  --theme-bg: #f3f7ff;
-  --theme-accent: #2563eb;
+  --theme-bg: #eef5ff;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #dbeafe;
+  --theme-border: #bfdbfe;
+  --theme-accent: #1d4ed8;
+  --theme-accent-dark: #1e40af;
+  --theme-accent-tint: rgba(29, 78, 216, 0.14);
   --theme-secondary: #0284c7;
+  --theme-secondary-dark: #0369a1;
+  --theme-secondary-tint: rgba(2, 132, 199, 0.14);
 }
 html.dark[data-app-theme="indigo"] {
-  --theme-bg: #0e1828;
+  --theme-bg: #0b1526;
+  --theme-surface: #13223b;
+  --theme-surface-alt: #1a2e4f;
+  --theme-border: #223a63;
   --theme-accent: #60a5fa;
+  --theme-accent-dark: #3b82f6;
+  --theme-accent-tint: rgba(96, 165, 250, 0.16);
   --theme-secondary: #38bdf8;
+  --theme-secondary-dark: #0ea5e9;
+  --theme-secondary-tint: rgba(56, 189, 248, 0.16);
 }
 
 /* 🏮 Neón de Tokio */
 html[data-app-theme="night-tokyo"] {
-  --theme-bg: #f6f4ff;
-  --theme-accent: #06b6d4;
+  --theme-bg: #f3efff;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #e9e2ff;
+  --theme-border: #ddd6fe;
+  --theme-accent: #0891b2;
+  --theme-accent-dark: #0e7490;
+  --theme-accent-tint: rgba(8, 145, 178, 0.14);
   --theme-secondary: #c026d3;
+  --theme-secondary-dark: #a21caf;
+  --theme-secondary-tint: rgba(192, 38, 211, 0.14);
 }
 html.dark[data-app-theme="night-tokyo"] {
-  --theme-bg: #120f24;
+  --theme-bg: #100c24;
+  --theme-surface: #1a1438;
+  --theme-surface-alt: #241c4d;
+  --theme-border: #322766;
   --theme-accent: #22d3ee;
+  --theme-accent-dark: #06b6d4;
+  --theme-accent-tint: rgba(34, 211, 238, 0.16);
   --theme-secondary: #e879f9;
+  --theme-secondary-dark: #d946ef;
+  --theme-secondary-tint: rgba(232, 121, 249, 0.16);
 }
