@@ -55,6 +55,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
   const [selectedChipIds, setSelectedChipIds] = useState<string[]>([]);
 
   const [matchedPairs, setMatchedPairs] = useState<string[]>([]);
+  const [matchedRightPairs, setMatchedRightPairs] = useState<string[]>([]);
   const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
   const [selectedRight, setSelectedRight] = useState<string | null>(null);
   const [mismatchedPair, setMismatchedPair] = useState<{ left: string; right: string } | null>(null);
@@ -143,6 +144,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
 
     if (currentExercise.type === 'match-pairs' && currentExercise.pairs) {
       setMatchedPairs([]);
+      setMatchedRightPairs([]);
       const lefts = shuffleArray(currentExercise.pairs);
       setShuffledLeftPairs(lefts);
 
@@ -274,10 +276,17 @@ export const QuizModal: React.FC<QuizModalProps> = ({
   };
 
   const checkPairMatch = (leftId: string, rightId: string) => {
-    if (leftId === rightId) {
+    const leftPair = shuffledLeftPairs.find(p => p.id === leftId);
+    const rightPair = shuffledRightPairs.find(p => p.id === rightId);
+    const isMatch =
+      leftId === rightId ||
+      Boolean(leftPair && rightPair && leftPair.right.trim() === rightPair.right.trim());
+
+    if (isMatch) {
       sound.playTap();
       const newMatched = [...matchedPairs, leftId];
       setMatchedPairs(newMatched);
+      setMatchedRightPairs(prev => [...prev, rightId]);
       setSelectedLeft(null);
       setSelectedRight(null);
       setMismatchedPair(null);
@@ -680,6 +689,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
             leftPairs={shuffledLeftPairs}
             rightPairs={shuffledRightPairs}
             matchedPairs={matchedPairs}
+            matchedRightPairs={matchedRightPairs}
             selectedLeft={selectedLeft}
             selectedRight={selectedRight}
             mismatchedPair={mismatchedPair}

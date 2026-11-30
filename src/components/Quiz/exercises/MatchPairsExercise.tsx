@@ -5,6 +5,7 @@ interface MatchPairsExerciseProps {
   leftPairs: MatchPair[];
   rightPairs: MatchPair[];
   matchedPairs: string[];
+  matchedRightPairs?: string[];
   selectedLeft: string | null;
   selectedRight: string | null;
   mismatchedPair: { left: string; right: string } | null;
@@ -16,6 +17,7 @@ export const MatchPairsExercise: React.FC<MatchPairsExerciseProps> = ({
   leftPairs,
   rightPairs,
   matchedPairs,
+  matchedRightPairs,
   selectedLeft,
   selectedRight,
   mismatchedPair,
@@ -52,7 +54,7 @@ export const MatchPairsExercise: React.FC<MatchPairsExerciseProps> = ({
 
     <div className="flex flex-col gap-2.5">
       {rightPairs.map(p => {
-        const isMatched = matchedPairs.includes(p.id);
+        const isMatched = (matchedRightPairs ?? matchedPairs).includes(p.id);
         const isSelected = selectedRight === p.id;
         const isMismatched = mismatchedPair?.right === p.id;
         return (
