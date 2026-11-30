@@ -1,7 +1,56 @@
-import React, { useState, useEffect } from 'react';
-import { BookOpen, Volume2, Eye, EyeOff, CheckCircle2, Sparkles, ArrowLeft, Clock } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { BookOpen, Volume2, Eye, EyeOff, CheckCircle2, Sparkles, ArrowLeft, Clock, X } from 'lucide-react';
 import { GRADED_STORIES, GradedStory } from '../../data/storiesData';
 import { sound } from '../../services/sound';
+import { recordDailyExploreActivity } from '../../utils/dateUtils';
+
+interface GlossaryEntry {
+  reading: string;
+  meaning: string;
+}
+
+const STORY_GLOSSARY: Record<string, GlossaryEntry> = {
+  '白い': { reading: 'しろい', meaning: 'blanco' },
+  'しろい': { reading: 'しろい', meaning: 'blanco' },
+  '猫': { reading: 'ねこ', meaning: 'gato' },
+  'ねこ': { reading: 'ねこ', meaning: 'gato' },
+  '魚': { reading: 'さかな', meaning: 'pescado' },
+  'さかな': { reading: 'さかな', meaning: 'pescado' },
+  'お水': { reading: 'おみず', meaning: 'agua' },
+  '天気': { reading: 'てんき', meaning: 'clima / tiempo' },
+  '公園': { reading: 'こうえん', meaning: 'parque' },
+  'さくら': { reading: 'さくら', meaning: 'flor de cerezo' },
+  'りんご': { reading: 'りんご', meaning: 'manzana' },
+  '百円': { reading: 'ひゃくえん', meaning: '100 yenes' },
+  '毎朝': { reading: 'まいあさ', meaning: 'todas las mañanas' },
+  '大学': { reading: 'だいがく', meaning: 'universidad' },
+  '図書館': { reading: 'としょかん', meaning: 'biblioteca' },
+  'としょかん': { reading: 'としょかん', meaning: 'biblioteca' },
+  '静か': { reading: 'しずか', meaning: 'tranquilo / silencioso' },
+  '勉強': { reading: 'べんきょう', meaning: 'estudio' },
+  'コンビニ': { reading: 'コンビニ', meaning: 'tienda 24 horas' },
+  'おにぎり': { reading: 'おにぎり', meaning: 'bola de arroz' },
+  'お茶': { reading: 'おちゃ', meaning: 'té verde' },
+  '東京': { reading: 'とうきょう', meaning: 'Tokio' },
+  '渋谷': { reading: 'しぶや', meaning: 'Shibuya' },
+  'おみやげ': { reading: 'おみやげ', meaning: 'recuerdo / souvenir' },
+  '新幹線': { reading: 'しんかんせん', meaning: 'tren bala' },
+  'しんかんせん': { reading: 'しんかんせん', meaning: 'tren bala' },
+  '京都': { reading: 'きょうと', meaning: 'Kioto' },
+  'お寺': { reading: 'おてら', meaning: 'templo budista' },
+  '桃太郎': { reading: 'ももたろう', meaning: 'Momotarō' },
+  'おにの 島': { reading: 'おにのしま', meaning: 'isla de los ogros' },
+  '鶴': { reading: 'つる', meaning: 'grulla' },
+  'つる': { reading: 'つる', meaning: 'grulla' },
+  '布': { reading: 'ぬの', meaning: 'tela' },
+  '織姫': { reading: 'おりひめ', meaning: 'Orihime (princesa tejedora)' },
+  '彦星': { reading: 'ひこぼし', meaning: 'Hikoboshi (pastor celestial)' },
+  '天の川': { reading: 'あまのがわ', meaning: 'Vía Láctea' },
+  '七夕': { reading: 'たなばた', meaning: 'Festival de las Estrellas' },
+  'かぐや姫': { reading: 'かぐやひめ', meaning: 'Princesa Kaguya' },
+  '十五夜': { reading: 'じゅうごや', meaning: 'noche de luna llena' },
+  '竹': { reading: 'たけ', meaning: 'bambú' }
+};
 
 interface StoriesViewProps {
   onAwardReward: (xp: number, gems: number) => void;
@@ -29,6 +78,33 @@ export const StoriesView: React.FC<StoriesViewProps> = ({ onAwardReward }) => {
   const [showSpanish, setShowSpanish] = useState(true);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [justCompleted, setJustCompleted] = useState(false);
+  const [activeGlossary, setActiveGlossary] = useState<{ pIdx: number; word: string; entry: GlossaryEntry } | null>(null);
+
+  const glossaryRegex = useMemo(() => {
+    const keys = Object.keys(STORY_GLOSSARY).sort((a, b) => b.length - a.length);
+    return new RegExp(`(${keys.join('|')})`, 'g');
+  }, []);
+
+  const renderInteractiveText = (text: string, pIdx: number) => {
+    const parts = text.split(glossaryRegex);
+    return parts.map((part, idx) => {
+      const entry = STORY_GLOSSARY[part];
+      if (!entry) return <React.Fragment key={idx}>{part}</React.Fragment>;
+      return (
+        <button
+          key={idx}
+          type="button"
+          onClick={() => {
+            sound.speakJapanese(entry.reading, 0.9);
+            setActiveGlossary({ pIdx, word: part, entry });
+          }}
+          className="underline decoration-dotted decoration-duo-blue underline-offset-4 hover:text-duo-blue cursor-pointer inline font-black"
+        >
+          {part}
+        </button>
+      );
+    });
+  };
 
   useEffect(() => {
     try {
@@ -51,6 +127,7 @@ export const StoriesView: React.FC<StoriesViewProps> = ({ onAwardReward }) => {
     setActiveStory(story);
     setAnswers({});
     setJustCompleted(false);
+    setActiveGlossary(null);
   };
 
   const handleAnswer = (qIdx: number, optIdx: number) => {
@@ -64,11 +141,14 @@ export const StoriesView: React.FC<StoriesViewProps> = ({ onAwardReward }) => {
 
     if (Object.keys(nextAnswers).length === activeStory.questions.length) {
       const allCorrect = activeStory.questions.every((q, i) => nextAnswers[i] === q.correctIndex);
-      if (allCorrect && !readIds.includes(activeStory.id)) {
-        sound.playLessonComplete();
-        setReadIds(prev => [...prev, activeStory.id]);
-        setJustCompleted(true);
-        onAwardReward(30, 5);
+      if (allCorrect) {
+        recordDailyExploreActivity('story', 0);
+        if (!readIds.includes(activeStory.id)) {
+          sound.playLessonComplete();
+          setReadIds(prev => [...prev, activeStory.id]);
+          setJustCompleted(true);
+          onAwardReward(30, 5);
+        }
       }
     }
   };
@@ -162,7 +242,7 @@ export const StoriesView: React.FC<StoriesViewProps> = ({ onAwardReward }) => {
             >
               <div className="flex items-start justify-between gap-3">
                 <p className="text-base font-black text-duo-gray-800 dark:text-white leading-relaxed">
-                  {showKanji ? p.japanese : p.kanaOnly}
+                  {renderInteractiveText(showKanji ? p.japanese : p.kanaOnly, pIdx)}
                 </p>
                 <button
                   onClick={() => sound.speakJapanese(p.audioText, 0.88)}
@@ -172,6 +252,28 @@ export const StoriesView: React.FC<StoriesViewProps> = ({ onAwardReward }) => {
                   <Volume2 className="w-4 h-4" />
                 </button>
               </div>
+              {activeGlossary && activeGlossary.pIdx === pIdx && (
+                <div className="p-2.5 rounded-2xl bg-duo-blue/10 border border-duo-blue/30 flex items-center justify-between gap-2 text-xs">
+                  <div>
+                    <span className="font-black text-duo-gray-800 dark:text-white mr-1.5">
+                      {activeGlossary.word}
+                    </span>
+                    <span className="font-bold text-duo-blue mr-1.5">
+                      ({activeGlossary.entry.reading})
+                    </span>
+                    <span className="font-bold text-duo-gray-600 dark:text-gray-300">
+                      — {activeGlossary.entry.meaning}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveGlossary(null)}
+                    className="text-duo-gray-400 hover:text-duo-gray-600 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
               {showRomaji && (
                 <p className="text-xs font-bold text-duo-blue/90">{p.romaji}</p>
               )}

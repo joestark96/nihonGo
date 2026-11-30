@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Map, BookOpen, Layers, BookA, MessageSquare, Languages, PenTool, Mic, User, ChevronUp, Library, Check, Target, Trophy, Gamepad2, MapPin, BookMarked } from 'lucide-react';
+import { Map, BookOpen, Layers, BookA, MessageSquare, Languages, PenTool, Mic, User, ChevronUp, Library, Check, Target, Trophy, Gamepad2, MapPin, BookMarked, Table2 } from 'lucide-react';
 import { sound } from '../services/sound';
 
-export type NavTab = 'roadmap' | 'theory' | 'flashcards' | 'kanas' | 'readings' | 'vocabulary' | 'writing' | 'speaking' | 'profile' | 'mastery' | 'jlpt' | 'games' | 'japan-map' | 'stories';
+export type NavTab = 'roadmap' | 'theory' | 'flashcards' | 'kanas' | 'readings' | 'vocabulary' | 'conjugation' | 'writing' | 'speaking' | 'profile' | 'mastery' | 'jlpt' | 'games' | 'japan-map' | 'stories';
 
 interface BottomNavProps {
   activeTab: NavTab;
@@ -40,6 +40,13 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabChange }) 
       subtitle: 'Listas Genki I y II por lección',
       icon: Languages,
       badgeColor: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-400/30'
+    },
+    {
+      id: 'conjugation',
+      label: 'Conjugaciones',
+      subtitle: 'Tablas de verbos, adjetivos y práctica',
+      icon: Table2,
+      badgeColor: 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-400/30'
     },
     {
       id: 'flashcards',

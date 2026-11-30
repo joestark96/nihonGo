@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { User, Flame, Zap, Heart, Gem, Database, RotateCcw, Award, CheckCircle2, Volume2, Moon, Sun, Type, Sparkles, Trophy, Target, Gift, Cloud, CloudUpload, CloudDownload, Share2, AlertCircle, Bell, Clock, Download, RefreshCw, Wrench, Unlock } from 'lucide-react';
+import { User, Flame, Zap, Heart, Gem, Database, RotateCcw, Award, CheckCircle2, Volume2, Moon, Sun, Type, Sparkles, Trophy, Target, Gift, Cloud, CloudUpload, CloudDownload, Share2, AlertCircle, Bell, Clock, Download, RefreshCw, Wrench, Unlock, Shield, ShoppingBag, BarChart3 } from 'lucide-react';
 import { UserProfile, Unit } from '../types';
 import { sound, CHARACTER_VOICES } from '../services/sound';
-import { getLocalDateKey, getDailyQuestStats } from '../utils/dateUtils';
+import { getLocalDateKey, getDailyQuestStats, getWeeklyDailyStats } from '../utils/dateUtils';
 import { NavTab } from '../components/BottomNav';
 import { AudioDownloadManager } from '../components/Audio/AudioDownloadManager';
 import { backupService, NihonGoBackupPayload } from '../services/backupService';
@@ -143,8 +143,93 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
       target: 1,
       xpReward: 20,
       gemReward: 2
+    },
+    {
+      id: 'q-minigame',
+      title: 'Jugador del Dojo',
+      desc: 'Completa 1 partida en Minijuegos hoy',
+      current: Math.min(dailyStats.gamesPlayed || 0, 1),
+      target: 1,
+      xpReward: 25,
+      gemReward: 10
+    },
+    {
+      id: 'q-story',
+      title: 'Lector de Cuentos',
+      desc: 'Lee y aprueba 1 cuento graduado hoy',
+      current: Math.min(dailyStats.storiesRead || 0, 1),
+      target: 1,
+      xpReward: 30,
+      gemReward: 15
     }
   ];
+
+  // Gem Shop & Weekly Stats
+  const [streakFreezes, setStreakFreezes] = useState<number>(() => {
+    try {
+      return Number(localStorage.getItem('nihongo_streak_freeze_count') || '0');
+    } catch {
+      return 0;
+    }
+  });
+  const [goldenFrameUnlocked, setGoldenFrameUnlocked] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('nihongo_golden_frame_unlocked') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [shopNotice, setShopNotice] = useState<string | null>(null);
+
+  const weeklyStats = getWeeklyDailyStats();
+  const maxWeeklyXp = Math.max(40, ...weeklyStats.map(d => d.xpEarned));
+  const storiesReadCount = (() => {
+    try {
+      const raw = localStorage.getItem('nihongo_stories_read_v1');
+      return raw ? (JSON.parse(raw) as string[]).length : 0;
+    } catch {
+      return 0;
+    }
+  })();
+  const unitExamsPassedCount = (() => {
+    try {
+      const raw = localStorage.getItem('nihongo_unit_exams_v1');
+      return raw ? Object.values(JSON.parse(raw) as Record<string, boolean>).filter(Boolean).length : 0;
+    } catch {
+      return 0;
+    }
+  })();
+  const japanStampsCount = (() => {
+    try {
+      const raw = localStorage.getItem('nihongo_japan_stamps_v1');
+      return raw ? (JSON.parse(raw) as string[]).length : 0;
+    } catch {
+      return 0;
+    }
+  })();
+
+  const handleBuyStreakFreeze = () => {
+    if (profile.gems < 150) return;
+    sound.playLessonComplete();
+    const next = streakFreezes + 1;
+    setStreakFreezes(next);
+    try {
+      localStorage.setItem('nihongo_streak_freeze_count', String(next));
+    } catch {}
+    onClaimQuestReward?.(0, -150);
+    setShopNotice(`🛡️ ¡Protector de Racha adquirido! Tienes ${next}.`);
+  };
+
+  const handleBuyGoldenFrame = () => {
+    if (goldenFrameUnlocked || profile.gems < 200) return;
+    sound.playLessonComplete();
+    setGoldenFrameUnlocked(true);
+    try {
+      localStorage.setItem('nihongo_golden_frame_unlocked', '1');
+    } catch {}
+    onClaimQuestReward?.(0, -200);
+    setShopNotice('👑 ¡Marco Dorado de Avatar desbloqueado!');
+  };
 
   const achievements = [
     {
@@ -405,7 +490,11 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
         <img
           src="./app-icon.png"
           alt="NihonGo! Mascot"
-          className="w-16 h-16 rounded-2xl shadow-duo-btn-sm border-2 border-duo-blue/40 flex-shrink-0 object-cover"
+          className={`w-16 h-16 rounded-2xl shadow-duo-btn-sm flex-shrink-0 object-cover ${
+            goldenFrameUnlocked
+              ? 'border-4 border-amber-400 ring-2 ring-amber-300/60'
+              : 'border-2 border-duo-blue/40'
+          }`}
         />
         <div>
           <h2 className="text-xl font-black text-gray-800 dark:text-gray-100">{profile.username}</h2>
@@ -553,6 +642,115 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
             </div>
           );
         })}
+      </div>
+
+      {/* Estadísticas Semanales */}
+      <h3 className="text-sm font-black text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+        <BarChart3 className="w-4 h-4 text-duo-blue" />
+        <span>Actividad (Últimos 7 días)</span>
+      </h3>
+      <div className="bg-white dark:bg-[#18272e] p-4 rounded-2xl border-2 border-duo-gray-200 dark:border-[#283842] shadow-duo-card dark:shadow-none mb-5 space-y-4">
+        <div className="grid grid-cols-7 gap-2 items-end h-24 pt-2">
+          {weeklyStats.map(day => {
+            const hPct = Math.max(8, Math.round((day.xpEarned / maxWeeklyXp) * 100));
+            return (
+              <div key={day.dateKey} className="flex flex-col items-center gap-1 h-full justify-end">
+                <span className="text-[9px] font-black text-gray-400">
+                  {day.xpEarned > 0 ? day.xpEarned : ''}
+                </span>
+                <div className="w-full bg-gray-100 dark:bg-[#131f24] rounded-t-lg h-14 flex items-end overflow-hidden">
+                  <div
+                    className={`w-full rounded-t-lg transition-all ${
+                      day.xpEarned > 0 ? 'bg-duo-green' : 'bg-gray-200 dark:bg-gray-700'
+                    }`}
+                    style={{ height: `${hPct}%` }}
+                  />
+                </div>
+                <span className="text-[10px] font-black text-gray-600 dark:text-gray-300">{day.label}</span>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-3 gap-2 pt-2 border-t border-gray-100 dark:border-[#253740] text-center">
+          <div className="p-2 rounded-xl bg-gray-50 dark:bg-[#131f24]">
+            <div className="text-sm font-black text-duo-purple">{storiesReadCount}/12</div>
+            <div className="text-[10px] font-bold text-gray-400">Cuentos</div>
+          </div>
+          <div className="p-2 rounded-xl bg-gray-50 dark:bg-[#131f24]">
+            <div className="text-sm font-black text-amber-500">{unitExamsPassedCount}</div>
+            <div className="text-[10px] font-bold text-gray-400">Exámenes</div>
+          </div>
+          <div className="p-2 rounded-xl bg-gray-50 dark:bg-[#131f24]">
+            <div className="text-sm font-black text-rose-500">{japanStampsCount}/8</div>
+            <div className="text-[10px] font-bold text-gray-400">Sellos Mapa</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Tienda de Gemas */}
+      <h3 className="text-sm font-black text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+        <ShoppingBag className="w-4 h-4 text-duo-blue" />
+        <span>Tienda de Gemas</span>
+      </h3>
+      <div className="bg-white dark:bg-[#18272e] p-4 rounded-2xl border-2 border-duo-gray-200 dark:border-[#283842] shadow-duo-card dark:shadow-none mb-5 space-y-2.5">
+        <div className="p-3 rounded-2xl bg-gray-50 dark:bg-[#131f24] border border-gray-200 dark:border-[#283842] flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-sky-500/15 flex items-center justify-center shrink-0">
+              <Shield className="w-5 h-5 text-sky-500" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-xs font-black text-gray-800 dark:text-gray-100">
+                Protector de Racha {streakFreezes > 0 && `(${streakFreezes})`}
+              </div>
+              <p className="text-[11px] font-semibold text-gray-500 dark:text-gray-400">
+                Protege tu racha si olvidas practicar 1 día
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            disabled={profile.gems < 150}
+            onClick={handleBuyStreakFreeze}
+            className="px-3 py-2 rounded-xl bg-duo-blue text-white font-black text-xs shrink-0 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1"
+          >
+            <Gem className="w-3.5 h-3.5 fill-white" /> 150
+          </button>
+        </div>
+
+        <div className="p-3 rounded-2xl bg-gray-50 dark:bg-[#131f24] border border-gray-200 dark:border-[#283842] flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/15 flex items-center justify-center shrink-0 text-lg">
+              👑
+            </div>
+            <div className="min-w-0">
+              <div className="text-xs font-black text-gray-800 dark:text-gray-100">
+                Marco Dorado de Avatar
+              </div>
+              <p className="text-[11px] font-semibold text-gray-500 dark:text-gray-400">
+                Borde dorado exclusivo en tu perfil
+              </p>
+            </div>
+          </div>
+          {goldenFrameUnlocked ? (
+            <span className="px-2.5 py-1 rounded-xl bg-duo-green/15 text-duo-green font-black text-[10px] shrink-0">
+              ✓ Activo
+            </span>
+          ) : (
+            <button
+              type="button"
+              disabled={profile.gems < 200}
+              onClick={handleBuyGoldenFrame}
+              className="px-3 py-2 rounded-xl bg-amber-500 text-white font-black text-xs shrink-0 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1"
+            >
+              <Gem className="w-3.5 h-3.5 fill-white" /> 200
+            </button>
+          )}
+        </div>
+
+        {shopNotice && (
+          <p className="text-xs font-black text-duo-green text-center pt-1">{shopNotice}</p>
+        )}
       </div>
 
       {/* Torre de Niveles JLPT Shortcut */}

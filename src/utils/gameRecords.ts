@@ -1,9 +1,12 @@
+import { recordDailyExploreActivity } from './dateUtils';
+
 const RECORDS_KEY = 'nihongo_minigame_records_v1';
 
 export type MinigameId =
   | 'kana-blitz'
   | 'memory'
   | 'sentence'
+  | 'conjugation-blitz'
   | 'kanji-dojo'
   | 'kanji-compounds'
   | 'radical-hunter'
@@ -29,6 +32,7 @@ export function recordMinigameScore(
   value: number,
   lowerIsBetter: boolean = false
 ): boolean {
+  recordDailyExploreActivity('game', 0);
   try {
     const records = getMinigameRecords();
     const prev = records[gameId];

@@ -18,6 +18,7 @@ import { SpeakingPage } from './pages/SpeakingPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { MasteryPage } from './pages/MasteryPage';
 import { JlptTowerPage } from './pages/JlptTowerPage';
+import { ConjugationPage } from './pages/ConjugationPage';
 import { ExplorePage } from './components/Explore/ExplorePage';
 import { JapanMapView } from './components/Explore/JapanMapView';
 import { StoriesView } from './components/Explore/StoriesView';
@@ -722,7 +723,7 @@ export const App: React.FC = () => {
               <ReadingsPage units={units} showRomaji={profile.showRomaji} />
             )}
             {activeTab === 'vocabulary' && (
-              <VocabularyPage showRomaji={profile.showRomaji} onNavigateTab={setActiveTab} />
+              <VocabularyPage showRomaji={profile.showRomaji} />
             )}
             {activeTab === 'writing' && (
               <WritingPage showRomaji={profile.showRomaji} />
@@ -743,7 +744,19 @@ export const App: React.FC = () => {
               <JlptTowerPage onAwardReward={handleClaimQuestReward} />
             )}
             {activeTab === 'games' && (
-              <ExplorePage onAwardReward={handleClaimQuestReward} />
+              <ExplorePage
+                onAwardReward={handleClaimQuestReward}
+                maxUnlockedLesson={units.reduce((max, u) => {
+                  const uMax = u.nodes.reduce(
+                    (nMax, n) =>
+                      n.stars > 0 || n.completedSteps >= n.totalSteps
+                        ? Math.max(nMax, n.lessonNumber ?? u.id)
+                        : nMax,
+                    0
+                  );
+                  return Math.max(max, uMax);
+                }, 0)}
+              />
             )}
             {activeTab === 'japan-map' && (
               <div className="max-w-md mx-auto px-4 pt-4 pb-28">
@@ -754,6 +767,9 @@ export const App: React.FC = () => {
               <div className="max-w-md mx-auto px-4 pt-4 pb-28">
                 <StoriesView onAwardReward={handleClaimQuestReward} />
               </div>
+            )}
+            {activeTab === 'conjugation' && (
+              <ConjugationPage showRomaji={profile.showRomaji} onAwardReward={handleClaimQuestReward} />
             )}
             {activeTab === 'profile' && (
               <ProfilePage

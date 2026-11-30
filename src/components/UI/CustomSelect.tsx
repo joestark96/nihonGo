@@ -7,7 +7,13 @@ export interface SelectOption<T extends string | number = string | number> {
   value: T;
   label: string;
   description?: string;
+  category?: string;
   disabled?: boolean;
+}
+
+export interface SelectFilterTab {
+  id: string;
+  label: string;
 }
 
 interface CustomSelectProps<T extends string | number = string | number> {
@@ -18,6 +24,7 @@ interface CustomSelectProps<T extends string | number = string | number> {
   placeholder?: string;
   disabled?: boolean;
   searchable?: boolean;
+  filterTabs?: SelectFilterTab[];
   className?: string;
   buttonClassName?: string;
 }
@@ -30,11 +37,13 @@ export function CustomSelect<T extends string | number>({
   placeholder = 'Selecciona una opción',
   disabled = false,
   searchable,
+  filterTabs,
   className = '',
   buttonClassName = '',
 }: CustomSelectProps<T>) {
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState('');
+  const [activeCategory, setActiveCategory] = useState<string>('all');
 
   const selectedOption = useMemo(
     () => options.find((opt) => opt.value === value),
@@ -45,13 +54,17 @@ export function CustomSelect<T extends string | number>({
 
   const filteredOptions = useMemo(() => {
     const q = search.trim().toLowerCase();
-    if (!q) return options;
-    return options.filter(
-      (opt) =>
+    return options.filter((opt) => {
+      if (filterTabs && activeCategory !== 'all' && opt.category !== activeCategory) {
+        return false;
+      }
+      if (!q) return true;
+      return (
         opt.label.toLowerCase().includes(q) ||
         (opt.description && opt.description.toLowerCase().includes(q))
-    );
-  }, [options, search]);
+      );
+    });
+  }, [options, search, filterTabs, activeCategory]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -76,6 +89,7 @@ export function CustomSelect<T extends string | number>({
     if (disabled) return;
     sound.playTap();
     setSearch('');
+    setActiveCategory('all');
     setIsOpen(true);
   };
 
@@ -126,29 +140,56 @@ export function CustomSelect<T extends string | number>({
               </button>
             </div>
 
-            {/* Search bar for long lists */}
-            {shouldShowSearch && (
-              <div className="px-4 pt-3 pb-2 border-b border-duo-gray-200/60 dark:border-[#283842]/60 flex-shrink-0">
-                <div className="relative">
-                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                  <input
-                    type="text"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Buscar..."
-                    className="w-full pl-9 pr-8 py-2 bg-gray-50 dark:bg-[#131f24] border-2 border-duo-gray-200 dark:border-[#283842] rounded-xl text-xs font-bold text-gray-800 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:border-duo-blue transition-colors"
-                  />
-                  {search && (
-                    <button
-                      type="button"
-                      onClick={() => setSearch('')}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
-                      aria-label="Limpiar búsqueda"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
+            {/* Search bar + filter tabs */}
+            {(shouldShowSearch || (filterTabs && filterTabs.length > 0)) && (
+              <div className="px-4 pt-3 pb-2 border-b border-duo-gray-200/60 dark:border-[#283842]/60 flex-shrink-0 space-y-2">
+                {shouldShowSearch && (
+                  <div className="relative">
+                    <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                    <input
+                      type="text"
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      placeholder="Buscar..."
+                      className="w-full pl-9 pr-8 py-2 bg-gray-50 dark:bg-[#131f24] border-2 border-duo-gray-200 dark:border-[#283842] rounded-xl text-xs font-bold text-gray-800 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:border-duo-blue transition-colors"
+                    />
+                    {search && (
+                      <button
+                        type="button"
+                        onClick={() => setSearch('')}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                        aria-label="Limpiar búsqueda"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                {filterTabs && filterTabs.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {filterTabs.map((ft) => {
+                      const isActive = activeCategory === ft.id;
+                      return (
+                        <button
+                          key={ft.id}
+                          type="button"
+                          onClick={() => {
+                            sound.playTap();
+                            setActiveCategory(ft.id);
+                          }}
+                          className={`px-2.5 py-1 rounded-xl text-[11px] font-black border transition-all cursor-pointer ${
+                            isActive
+                              ? 'bg-duo-blue text-white border-duo-blue shadow-sm'
+                              : 'bg-gray-50 dark:bg-[#131f24] text-gray-600 dark:text-gray-300 border-duo-gray-200 dark:border-[#283842] hover:border-duo-blue/50'
+                          }`}
+                        >
+                          {ft.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
 

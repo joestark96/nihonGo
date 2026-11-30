@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Zap, Layers, Puzzle, Sparkles, Flame, Factory, Search, PenTool, Trophy } from 'lucide-react';
+import { Zap, Layers, Puzzle, Sparkles, Flame, Factory, Search, PenTool, Trophy, GitBranch } from 'lucide-react';
 import { sound } from '../../services/sound';
 import { getMinigameRecords, MinigameId } from '../../utils/gameRecords';
 import { KanaBlitzGame } from './games/KanaBlitzGame';
 import { MemoryMatchGame } from './games/MemoryMatchGame';
 import { SentenceBuilderGame } from './games/SentenceBuilderGame';
+import { ConjugationBlitzGame } from './games/ConjugationBlitzGame';
 import { KanjiDojoGame } from './games/KanjiDojoGame';
 import { KanjiCompoundsGame } from './games/KanjiCompoundsGame';
 import { RadicalHunterGame } from './games/RadicalHunterGame';
@@ -12,11 +13,12 @@ import { KanjiBlindDrawGame } from './games/KanjiBlindDrawGame';
 
 interface ExplorePageProps {
   onAwardReward: (xp: number, gems: number) => void;
+  maxUnlockedLesson?: number;
 }
 
 type ActiveGame = null | MinigameId;
 
-export const ExplorePage: React.FC<ExplorePageProps> = ({ onAwardReward }) => {
+export const ExplorePage: React.FC<ExplorePageProps> = ({ onAwardReward, maxUnlockedLesson = 23 }) => {
   const [activeGame, setActiveGame] = useState<ActiveGame>(null);
   const records = getMinigameRecords();
 
@@ -52,6 +54,12 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({ onAwardReward }) => {
         <MemoryMatchGame onAwardReward={onAwardReward} onExit={() => setActiveGame(null)} />
       ) : activeGame === 'sentence' ? (
         <SentenceBuilderGame onAwardReward={onAwardReward} onExit={() => setActiveGame(null)} />
+      ) : activeGame === 'conjugation-blitz' ? (
+        <ConjugationBlitzGame
+          onAwardReward={onAwardReward}
+          onExit={() => setActiveGame(null)}
+          maxUnlockedLesson={maxUnlockedLesson}
+        />
       ) : activeGame === 'kanji-dojo' ? (
         <KanjiDojoGame onAwardReward={onAwardReward} onExit={() => setActiveGame(null)} />
       ) : activeGame === 'kanji-compounds' ? (
@@ -136,6 +144,30 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({ onAwardReward }) => {
                   Ordena 5 oraciones clave esquivando partículas trampa.
                 </p>
                 {renderRecordBadge('sentence', '/ 5')}
+              </div>
+            </button>
+
+            <button
+              onClick={() => {
+                sound.playTap();
+                setActiveGame('conjugation-blitz');
+              }}
+              className="w-full text-left bg-white dark:bg-[#1a2930] border-2 border-b-4 border-duo-gray-200 dark:border-[#2c3f49] hover:border-cyan-500 rounded-3xl p-4 flex items-center gap-4 transition-all active:translate-y-0.5 cursor-pointer"
+            >
+              <div className="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center shrink-0">
+                <GitBranch className="w-6 h-6 text-cyan-500" />
+              </div>
+              <div className="flex-1">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-base font-black text-duo-gray-800 dark:text-white">Conjugación Blitz</h3>
+                  <span className="text-[11px] font-black px-2 py-0.5 rounded-lg bg-cyan-500/15 text-cyan-500">
+                    60 seg
+                  </span>
+                </div>
+                <p className="text-xs font-bold text-duo-gray-500 dark:text-gray-300 mt-0.5">
+                  Conjuga verbos y adjetivos contrarreloj con combos y audio.
+                </p>
+                {renderRecordBadge('conjugation-blitz', 'pts')}
               </div>
             </button>
           </div>
