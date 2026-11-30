@@ -848,14 +848,30 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                       Equipar
                     </button>
                   ) : (
-                    <button
-                      type="button"
-                      disabled={profile.gems < theme.price}
-                      onClick={() => handleSelectOrBuyTheme(theme)}
-                      className="px-3 py-2 rounded-xl bg-duo-purple text-white font-black text-xs shrink-0 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1"
-                    >
-                      <Gem className="w-3.5 h-3.5 fill-white" /> {theme.price}
-                    </button>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {devMode && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            sound.playTap();
+                            applyAppTheme(theme.id);
+                            setActiveTheme(theme.id);
+                            setShopNotice(`🧪 Probando tema «${theme.name}» (Modo Dev).`);
+                          }}
+                          className="px-2.5 py-2 rounded-xl bg-amber-500 text-white font-black text-[11px] cursor-pointer"
+                        >
+                          Probar
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        disabled={profile.gems < theme.price}
+                        onClick={() => handleSelectOrBuyTheme(theme)}
+                        className="px-3 py-2 rounded-xl bg-duo-purple text-white font-black text-xs disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1"
+                      >
+                        <Gem className="w-3.5 h-3.5 fill-white" /> {theme.price}
+                      </button>
+                    </div>
                   )}
                 </div>
               );
@@ -1440,12 +1456,35 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                 onClick={() => {
                   sound.playLessonComplete();
                   onClaimQuestReward?.(500, 100);
-                  onRefillHearts();
-                  setDevFeedback('⚡ +500 XP, +100 💎 y 5 ❤️ agregados.');
+                  setDevFeedback('⚡ +500 XP y +100 💎 agregados.');
                 }}
                 className="py-2 px-3 rounded-xl bg-duo-blue text-white font-black text-xs cursor-pointer"
               >
-                +500 XP · +100 💎 · 5 ❤️
+                +500 XP · +100 💎
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playTap();
+                  onClaimQuestReward?.(-500, 0);
+                  setDevFeedback('➖ -500 XP aplicados.');
+                }}
+                className="py-2 px-3 rounded-xl bg-amber-600 text-white font-black text-xs cursor-pointer"
+              >
+                -500 XP
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playTap();
+                  onClaimQuestReward?.(0, 300);
+                  setDevFeedback('💎 +300 gemas agregadas.');
+                }}
+                className="py-2 px-3 rounded-xl bg-duo-purple text-white font-black text-xs cursor-pointer"
+              >
+                +300 💎
               </button>
 
               <button
@@ -1462,7 +1501,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                 }}
                 className="py-2 px-3 rounded-xl bg-rose-500 text-white font-black text-xs cursor-pointer"
               >
-                🗾 Desbloquear 8 sellos
+                🗾 8 sellos
               </button>
             </div>
           </div>

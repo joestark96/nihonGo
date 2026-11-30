@@ -399,24 +399,29 @@ export const App: React.FC = () => {
     if (profile.gems < 100) return;
     localStorage.removeItem(HEART_REGEN_KEY);
     setNextHeartMinutes(null);
-    const updated = {
-      ...profile,
-      hearts: profile.maxHearts,
-      gems: profile.gems - 100
-    };
-    setProfile(updated);
-    await dbService.saveUserProfile(updated);
+    setProfile(prev => {
+      if (prev.gems < 100) return prev;
+      const updated = {
+        ...prev,
+        hearts: prev.maxHearts,
+        gems: prev.gems - 100
+      };
+      dbService.saveUserProfile(updated);
+      return updated;
+    });
   };
 
-  // Claim daily quest reward
+  // Claim daily quest reward (supports positive or negative adjustments, e.g. shop / dev mode)
   const handleClaimQuestReward = async (xpReward: number, gemReward: number) => {
-    const updated: UserProfile = {
-      ...profile,
-      xp: profile.xp + xpReward,
-      gems: profile.gems + gemReward
-    };
-    setProfile(updated);
-    await dbService.saveUserProfile(updated);
+    setProfile(prev => {
+      const updated: UserProfile = {
+        ...prev,
+        xp: Math.max(0, prev.xp + xpReward),
+        gems: Math.max(0, prev.gems + gemReward)
+      };
+      dbService.saveUserProfile(updated);
+      return updated;
+    });
   };
 
   // Change preferred character voice
