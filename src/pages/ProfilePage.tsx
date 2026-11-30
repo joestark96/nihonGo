@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { User, Flame, Zap, Heart, Gem, Database, RotateCcw, Award, CheckCircle2, Volume2, Moon, Sun, Type, Sparkles, Trophy, Target, Gift, Cloud, CloudUpload, CloudDownload, Share2, AlertCircle, Bell, Clock, Download, RefreshCw, Wrench, Unlock, Shield, ShoppingBag, BarChart3 } from 'lucide-react';
+import { User, Flame, Zap, Heart, Gem, Database, RotateCcw, Award, CheckCircle2, Volume2, Moon, Sun, Type, Sparkles, Trophy, Target, Gift, Cloud, CloudUpload, CloudDownload, Share2, AlertCircle, Bell, Clock, Download, RefreshCw, Wrench, Unlock, Shield, ShoppingBag, BarChart3, Palette } from 'lucide-react';
 import { UserProfile, Unit } from '../types';
 import { sound, CHARACTER_VOICES } from '../services/sound';
 import { getLocalDateKey, getDailyQuestStats, getWeeklyDailyStats } from '../utils/dateUtils';
@@ -12,6 +12,15 @@ import { ConfirmModal } from '../components/UI/ConfirmModal';
 import { checkForAppUpdate, CURRENT_APP_VERSION, UpdateCheckResult } from '../services/updateChecker';
 import { JAPAN_REGIONS } from '../data/japanMapData';
 import { isDevModeEnabled, setDevModeEnabled, isDevUnlockAllEnabled, setDevUnlockAllEnabled } from '../utils/devMode';
+import {
+  JAPANESE_THEMES,
+  AppThemeDef,
+  AppThemeId,
+  getUnlockedThemes,
+  saveUnlockedTheme,
+  getActiveTheme,
+  applyAppTheme
+} from '../utils/appThemes';
 
 interface ProfilePageProps {
   profile: UserProfile;
@@ -180,6 +189,27 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
     }
   });
   const [shopNotice, setShopNotice] = useState<string | null>(null);
+  const [unlockedThemes, setUnlockedThemes] = useState<AppThemeId[]>(() => getUnlockedThemes());
+  const [activeTheme, setActiveTheme] = useState<AppThemeId>(() => getActiveTheme());
+
+  const handleSelectOrBuyTheme = (theme: AppThemeDef) => {
+    const isUnlocked = unlockedThemes.includes(theme.id);
+    if (isUnlocked) {
+      sound.playTap();
+      applyAppTheme(theme.id);
+      setActiveTheme(theme.id);
+      setShopNotice(`${theme.emoji} Tema «${theme.name}» equipado.`);
+      return;
+    }
+    if (profile.gems < theme.price) return;
+    sound.playLessonComplete();
+    onClaimQuestReward?.(0, -theme.price);
+    const nextUnlocked = saveUnlockedTheme(theme.id);
+    setUnlockedThemes(nextUnlocked);
+    applyAppTheme(theme.id);
+    setActiveTheme(theme.id);
+    setShopNotice(`${theme.emoji} ¡Tema «${theme.name}» desbloqueado y equipado!`);
+  };
 
   const weeklyStats = getWeeklyDailyStats();
   const maxWeeklyXp = Math.max(40, ...weeklyStats.map(d => d.xpEarned));
@@ -751,6 +781,87 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
         {shopNotice && (
           <p className="text-xs font-black text-duo-green text-center pt-1">{shopNotice}</p>
         )}
+
+        {/* Temas de Cultura Japonesa */}
+        <div className="pt-2 border-t border-duo-gray-200 dark:border-[#283842] space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-black uppercase tracking-wider text-gray-500 dark:text-gray-400 flex items-center gap-1.5">
+              <Palette className="w-3.5 h-3.5 text-duo-purple" />
+              Temas Japoneses (和風テーマ)
+            </span>
+            <span className="text-[10px] font-bold text-gray-400">
+              {unlockedThemes.length}/{JAPANESE_THEMES.length}
+            </span>
+          </div>
+
+          <div className="space-y-2">
+            {JAPANESE_THEMES.map(theme => {
+              const isUnlocked = unlockedThemes.includes(theme.id);
+              const isEquipped = activeTheme === theme.id;
+              return (
+                <div
+                  key={theme.id}
+                  className={`p-3 rounded-2xl border flex items-center justify-between gap-3 transition-all ${
+                    isEquipped
+                      ? 'bg-duo-green/10 border-duo-green/50'
+                      : 'bg-gray-50 dark:bg-[#131f24] border-gray-200 dark:border-[#283842]'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#18272e] border border-gray-200 dark:border-[#283842] flex items-center justify-center shrink-0 text-lg">
+                      {theme.emoji}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="text-xs font-black text-gray-800 dark:text-gray-100">
+                          {theme.name}
+                        </span>
+                        <span className="text-[10px] font-bold text-gray-400">
+                          ({theme.japaneseName})
+                        </span>
+                      </div>
+                      <p className="text-[11px] font-semibold text-gray-500 dark:text-gray-400">
+                        {theme.description}
+                      </p>
+                      <div className="flex items-center gap-1 mt-1">
+                        {theme.swatches.map((hex, i) => (
+                          <span
+                            key={i}
+                            className="w-3.5 h-3.5 rounded-full border border-black/15"
+                            style={{ backgroundColor: hex }}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {isEquipped ? (
+                    <span className="px-2.5 py-1 rounded-xl bg-duo-green/15 text-duo-green font-black text-[10px] shrink-0">
+                      ✓ Equipado
+                    </span>
+                  ) : isUnlocked ? (
+                    <button
+                      type="button"
+                      onClick={() => handleSelectOrBuyTheme(theme)}
+                      className="px-3 py-2 rounded-xl bg-duo-blue text-white font-black text-xs shrink-0 cursor-pointer"
+                    >
+                      Equipar
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={profile.gems < theme.price}
+                      onClick={() => handleSelectOrBuyTheme(theme)}
+                      className="px-3 py-2 rounded-xl bg-duo-purple text-white font-black text-xs shrink-0 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1"
+                    >
+                      <Gem className="w-3.5 h-3.5 fill-white" /> {theme.price}
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       {/* Torre de Niveles JLPT Shortcut */}

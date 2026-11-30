@@ -114,12 +114,22 @@ export const StoriesView: React.FC<StoriesViewProps> = ({ onAwardReward }) => {
     }
   }, [readIds]);
 
+  const difficultyRank: Record<GradedStory['difficultyLabel'], number> = {
+    'Muy Fácil': 0,
+    'Fácil': 1,
+    'Medio': 2,
+    'Avanzado': 3
+  };
+
   const filteredStories = GRADED_STORIES.filter(s => {
     if (filter === 'very-easy') return s.difficultyLabel === 'Muy Fácil';
     if (filter === 'easy') return s.difficultyLabel === 'Fácil';
     if (filter === 'medium') return s.difficultyLabel === 'Medio';
     if (filter === 'hard') return s.difficultyLabel === 'Avanzado';
     return true;
+  }).sort((a, b) => {
+    const rankDiff = difficultyRank[a.difficultyLabel] - difficultyRank[b.difficultyLabel];
+    return rankDiff !== 0 ? rankDiff : a.level - b.level;
   });
 
   const openStory = (story: GradedStory) => {

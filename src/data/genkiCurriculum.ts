@@ -6327,7 +6327,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb3-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L3 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L3 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «A menudo juego tenis los domingos»?",
             "japaneseVoiceText": "にちようびによくテニスをします",
             "options": [
               {
@@ -6618,7 +6618,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb3-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L3 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L3 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «A menudo juego tenis los domingos»?",
             "japaneseVoiceText": "にちようびによくテニスをします",
             "options": [
               {
@@ -7604,7 +7604,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb4-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L4 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L4 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Esperé frente a McDonald's»?",
             "japaneseVoiceText": "マクドナルドのまえでまちました",
             "options": [
               {
@@ -7895,7 +7895,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb4-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L4 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L4 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Esperé frente a McDonald's»?",
             "japaneseVoiceText": "マクドナルドのまえでまちました",
             "options": [
               {
@@ -8869,7 +8869,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb5-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L5 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L5 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «La comida estuvo rica, pero un poco picante»?",
             "japaneseVoiceText": "りょうりはおいしかったですが、ちょっとからかったです",
             "options": [
               {
@@ -9158,7 +9158,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb5-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L5 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L5 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «La comida estuvo rica, pero un poco picante»?",
             "japaneseVoiceText": "りょうりはおいしかったですが、ちょっとからかったです",
             "options": [
               {
@@ -10048,7 +10048,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb6-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L6 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L6 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Como debo madrugar mañana, ya me regreso»?",
             "japaneseVoiceText": "あしたはやくおきなければいけませんから、もうかえります",
             "options": [
               {
@@ -10339,7 +10339,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb6-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L6 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L6 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Como debo madrugar mañana, ya me regreso»?",
             "japaneseVoiceText": "あしたはやくおきなければいけませんから、もうかえります",
             "options": [
               {
@@ -11244,7 +11244,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb7-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L7 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L7 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Esta cafetería es tranquila y barata»?",
             "japaneseVoiceText": "このきっさてんはしずかでやすいです",
             "options": [
               {
@@ -11463,7 +11463,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb7-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L7 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L7 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Esta cafetería es tranquila y barata»?",
             "japaneseVoiceText": "このきっさてんはしずかでやすいです",
             "options": [
               {
@@ -12439,7 +12439,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb8-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L8 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L8 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Como mañana tengo examen, estudiaré sin salir»?",
             "japaneseVoiceText": "あしたはテストがあるから、どこにもいかないでべんきょうする",
             "options": [
               {
@@ -12658,7 +12658,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb8-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L8 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L8 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Como mañana tengo examen, estudiaré sin salir»?",
             "japaneseVoiceText": "あしたはテストがあるから、どこにもいかないでべんきょうする",
             "options": [
               {
@@ -13458,7 +13458,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb9-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L9 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L9 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Este fin de semana iré al cine con amigos»?",
             "japaneseVoiceText": "こんしゅうまつはともだちといっしょにえいがをみにいきます。",
             "options": [
               {
@@ -13677,7 +13677,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb9-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L9 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L9 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Este fin de semana iré al cine con amigos»?",
             "japaneseVoiceText": "こんしゅうまつはともだちといっしょにえいがをみにいきます。",
             "options": [
               {
@@ -14652,7 +14652,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb10-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L10 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L10 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Entre las estaciones, el otoño es mi favorita porque las hojas rojas son hermosas»?",
             "japaneseVoiceText": "きせつのなかであきがいちばんすきです。もみじがきれいですから。",
             "options": [
               {
@@ -14941,7 +14941,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb10-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L10 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L10 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Entre las estaciones, el otoño es mi favorita porque las hojas rojas son hermosas»?",
             "japaneseVoiceText": "きせつのなかであきがいちばんすきです。もみじがきれいですから。",
             "options": [
               {
@@ -15738,7 +15738,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb11-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L11 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L11 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Ayer limpié mi cuarto, lavé la ropa, etc.»?",
             "japaneseVoiceText": "きのうはへやをそうじしたり、せんたくしたりしました",
             "options": [
               {
@@ -15957,7 +15957,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb11-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L11 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L11 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Ayer limpié mi cuarto, lavé la ropa, etc.»?",
             "japaneseVoiceText": "きのうはへやをそうじしたり、せんたくしたりしました",
             "options": [
               {
@@ -16761,7 +16761,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb12-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L12 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L12 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Hoy es mejor que tomes medicina y te acuestes temprano»?",
             "japaneseVoiceText": "きょうはくすりをのんで、はやくねたほうがいいですよ",
             "options": [
               {
@@ -16980,7 +16980,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb12-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L12 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L12 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Hoy es mejor que tomes medicina y te acuestes temprano»?",
             "japaneseVoiceText": "きょうはくすりをのんで、はやくねたほうがいいですよ",
             "options": [
               {
@@ -17789,7 +17789,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb13-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L13 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L13 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Pronto llegará el tren al andén 2; como es peligroso, retroceda detrás de la línea amarilla»?",
             "japaneseVoiceText": "まもなくにばんせんにでんしゃがまいります。あぶないですから、きいろいせんのうしろまでおさがりください。",
             "options": [
               {
@@ -18080,7 +18080,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb13-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L13 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L13 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Pronto llegará el tren al andén 2; como es peligroso, retroceda detrás de la línea amarilla»?",
             "japaneseVoiceText": "まもなくにばんせんにでんしゃがまいります。あぶないですから、きいろいせんのうしろまでおさがりください。",
             "options": [
               {
@@ -18879,7 +18879,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb14-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L14 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L14 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Si te duele la cabeza, ¿por qué no tomas medicina y te duermes temprano hoy?»?",
             "japaneseVoiceText": "あたまがいたいなら、くすりをのんで、きょうははやくねたらどうですか。",
             "options": [
               {
@@ -19171,7 +19171,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb14-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L14 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L14 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Si te duele la cabeza, ¿por qué no tomas medicina y te duermes temprano hoy?»?",
             "japaneseVoiceText": "あたまがいたいなら、くすりをのんで、きょうははやくねたらどうですか。",
             "options": [
               {
@@ -19972,7 +19972,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb15-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L15 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L15 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Planeo cenar mañana con un amigo en ese restaurante que encontré ayer»?",
             "japaneseVoiceText": "きのうみつけたあのみせで、あしたともだちとばんごはんをたべるつもりです。",
             "options": [
               {
@@ -20264,7 +20264,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb15-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L15 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L15 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Planeo cenar mañana con un amigo en ese restaurante que encontré ayer»?",
             "japaneseVoiceText": "きのうみつけたあのみせで、あしたともだちとばんごはんをたべるつもりです。",
             "options": [
               {
@@ -21066,7 +21066,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb16-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L16 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L16 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Ojalá hubiera ido a la fiesta de ayer»?",
             "japaneseVoiceText": "きのうのパーテイーにいけばよかったです。みんなとてもたのしかったといっていました。",
             "options": [
               {
@@ -21358,7 +21358,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb16-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L16 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L16 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Ojalá hubiera ido a la fiesta de ayer»?",
             "japaneseVoiceText": "きのうのパーテイーにいけばよかったです。みんなとてもたのしかったといっていました。",
             "options": [
               {
@@ -22153,7 +22153,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb17-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L17 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L17 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Si llueve mañana, cancelemos la barbacoa y veamos una película en casa»?",
             "japaneseVoiceText": "あしたあめがふったら、バーベキューはやめて、うちでえいがをみましょう。",
             "options": [
               {
@@ -22445,7 +22445,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb17-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L17 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L17 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Si llueve mañana, cancelemos la barbacoa y veamos una película en casa»?",
             "japaneseVoiceText": "あしたあめがふったら、バーベキューはやめて、うちでえいがをみましょう。",
             "options": [
               {
@@ -23238,7 +23238,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb18-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L18 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L18 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Leí el libro de texto muchas veces con anticipación para el examen de la próxima semana»?",
             "japaneseVoiceText": "らいしゅうのテストのために、きょうかしょをなんかいもよんでおきました。",
             "options": [
               {
@@ -23530,7 +23530,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb18-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L18 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L18 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Leí el libro de texto muchas veces con anticipación para el examen de la próxima semana»?",
             "japaneseVoiceText": "らいしゅうのテストのために、きょうかしょをなんかいもよんでおきました。",
             "options": [
               {
@@ -24334,7 +24334,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb19-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L19 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L19 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «El presidente ya se fue a casa; por favor contáctenos de nuevo mañana por la mañana»?",
             "japaneseVoiceText": "しゃちょうはもうお帰りになりました。あしたのあさ、またごれんらくください。",
             "options": [
               {
@@ -24626,7 +24626,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb19-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L19 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L19 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «El presidente ya se fue a casa; por favor contáctenos de nuevo mañana por la mañana»?",
             "japaneseVoiceText": "しゃちょうはもうお帰りになりました。あしたのあさ、またごれんらくください。",
             "options": [
               {
@@ -25412,7 +25412,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb20-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L20 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L20 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Su equipaje parece pesado; ¿se lo cargo yo?»?",
             "japaneseVoiceText": "にもつが重そうですね。私がお持ちいたしましょうか。",
             "options": [
               {
@@ -25704,7 +25704,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb20-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L20 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L20 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Su equipaje parece pesado; ¿se lo cargo yo?»?",
             "japaneseVoiceText": "にもつが重そうですね。私がお持ちいたしましょうか。",
             "options": [
               {
@@ -26508,7 +26508,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb21-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L21 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L21 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Entró un ladrón a la casa y me robaron mi computadora importante»?",
             "japaneseVoiceText": "いえにどろぼうがはいって、たいせつなパソコンをとられてしまいました。",
             "options": [
               {
@@ -26800,7 +26800,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb21-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L21 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L21 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Entró un ladrón a la casa y me robaron mi computadora importante»?",
             "japaneseVoiceText": "いえにどろぼうがはいって、たいせつなパソコンをとられてしまいました。",
             "options": [
               {
@@ -27597,7 +27597,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb22-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L22 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L22 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Hoy me siento mal, ¿podría dejarme ir a casa un poco más temprano?»?",
             "japaneseVoiceText": "きょうはぐあいがわるいので、すこしはやくかえらせていただけませんか。",
             "options": [
               {
@@ -27889,7 +27889,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb22-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L22 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L22 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Hoy me siento mal, ¿podría dejarme ir a casa un poco más temprano?»?",
             "japaneseVoiceText": "きょうはぐあいがわるいので、すこしはやくかえらせていただけませんか。",
             "options": [
               {
@@ -28689,7 +28689,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb23-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L23 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L23 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Por más difícil que sea, jamás me rendiré con mis estudios de japonés»?",
             "japaneseVoiceText": "どんなにたいへんでも、にほんごのべんきょうをぜったいにあきらめません。",
             "options": [
               {
@@ -28981,7 +28981,7 @@ export const genkiCurriculum: Unit[] = [
           {
             "id": "ex-wb23-bc-2",
             "type": "listening",
-            "prompt": "Del Workbook L23 (きくれんしゅう C): Verdadero o Falso sobre la situación:",
+            "prompt": "Del Workbook L23 (きくれんしゅう C): Escucha el audio. ¿La persona dice: «Por más difícil que sea, jamás me rendiré con mis estudios de japonés»?",
             "japaneseVoiceText": "どんなにたいへんでも、にほんごのべんきょうをぜったいにあきらめません。",
             "options": [
               {

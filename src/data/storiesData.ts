@@ -628,5 +628,397 @@ export const GRADED_STORIES: GradedStory[] = [
         explanation: 'Recordó su hogar en la luna y explicó que debía regresar allí.'
       }
     ]
+  },
+  {
+    id: 'story-13-bento',
+    level: 4,
+    difficultyLabel: 'Muy Fácil',
+    jlptTag: 'N5 · Básico',
+    title: 'Mi caja de bentō',
+    japaneseTitle: 'わたしの お弁当',
+    romajiTitle: 'Watashi no Obentou',
+    emoji: '🍙',
+    estimatedMinutes: 2,
+    summary: 'Un relato muy corto sobre los alimentos coloridos dentro de una caja de almuerzo.',
+    paragraphs: [
+      {
+        japanese: 'これは わたしの お弁当 です。あたらしい はこ です。',
+        kanaOnly: 'これは わたしの おべんとう です。あたらしい はこ です。',
+        romaji: 'Kore wa watashi no obentou desu. Atarashii hako desu.',
+        spanish: 'Este es mi bentō. Es una caja nueva.',
+        audioText: 'これはわたしのおべんとうです。あたらしいはこです。'
+      },
+      {
+        japanese: '中に 白い ごはん と きいろい たまご が あります。',
+        kanaOnly: 'なかに しろい ごはん と きいろい たまご が あります。',
+        romaji: 'Naka ni shiroi gohan to kiiroi tamago ga arimasu.',
+        spanish: 'Adentro hay arroz blanco y huevo amarillo.',
+        audioText: 'なかにしろいごはんときいろいたまごがあります。'
+      },
+      {
+        japanese: '赤い トマト も あります。とても おいしい です。',
+        kanaOnly: 'あかい トマト も あります。とても おいしい です。',
+        romaji: 'Akai tomato mo arimasu. Totemo oishii desu.',
+        spanish: 'También hay tomate rojo. Está muy delicioso.',
+        audioText: 'あかいトマトもあります。とてもおいしいです。'
+      }
+    ],
+    questions: [
+      {
+        prompt: '¿Qué hay dentro del bentō además de arroz y huevo?',
+        options: ['Tomate rojo (あかい トマト)', 'Manzana verde', 'Pescado frito'],
+        correctIndex: 0,
+        explanation: '「赤い トマト も あります」 significa "También hay tomate rojo".'
+      },
+      {
+        prompt: '¿Cómo es la caja del bentō?',
+        options: ['Vieja', 'Nueva (あたらしい)', 'Grande'],
+        correctIndex: 1,
+        explanation: '「あたらしい はこ です」 significa "Es una caja nueva".'
+      }
+    ]
+  },
+  {
+    id: 'story-14-weather',
+    level: 5,
+    difficultyLabel: 'Muy Fácil',
+    jlptTag: 'N5 · Básico',
+    title: 'El clima de hoy',
+    japaneseTitle: 'きょうの 天気',
+    romajiTitle: 'Kyou no Tenki',
+    emoji: '☀️',
+    estimatedMinutes: 2,
+    summary: 'Frases sencillas sobre el clima, el calor y una tarde tranquila en casa.',
+    paragraphs: [
+      {
+        japanese: 'きょうは いい 天気 です。そらは 青い です。',
+        kanaOnly: 'きょうは いい てんき です。そらは あおい です。',
+        romaji: 'Kyou wa ii tenki desu. Sora wa aoi desu.',
+        spanish: 'Hoy hace buen tiempo. El cielo está azul.',
+        audioText: 'きょうはいいてんきです。そらはあおいです。'
+      },
+      {
+        japanese: '少し あつい ですから、つめたい お茶を 飲みます。',
+        kanaOnly: 'すこし あつい ですから、つめたい おちゃを のみます。',
+        romaji: 'Sukoshi atsui desu kara, tsumetai ocha o nomimasu.',
+        spanish: 'Como hace un poco de calor, bebo té frío.',
+        audioText: 'すこしあついですから、つめたいおちゃをのみます。'
+      },
+      {
+        japanese: 'あしたは 雨 です。うちで 本を 読みます。',
+        kanaOnly: 'あしたは あめ です。うちで ほんを よみます。',
+        romaji: 'Ashita wa ame desu. Uchi de hon o yomimasu.',
+        spanish: 'Mañana lloverá. Leeré un libro en casa.',
+        audioText: 'あしたはあめです。うちでほんをよみます。'
+      }
+    ],
+    questions: [
+      {
+        prompt: '¿Qué bebe porque hace un poco de calor?',
+        options: ['Café caliente', 'Té frío (つめたい おちゃ)', 'Jugo de naranja'],
+        correctIndex: 1,
+        explanation: '「つめたい おちゃを のみます」 significa "Bebo té frío".'
+      },
+      {
+        prompt: '¿Qué hará mañana cuando llueva?',
+        options: ['Leer un libro en casa', 'Ir al parque', 'Nadar en el mar'],
+        correctIndex: 0,
+        explanation: '「うちで 本を 読みます」 significa "Leeré un libro en casa".'
+      }
+    ]
+  },
+  {
+    id: 'story-15-ramen',
+    level: 7,
+    difficultyLabel: 'Fácil',
+    jlptTag: 'Genki L3–L5 · N5',
+    title: 'El mejor ramen',
+    japaneseTitle: 'おいしい ラーメン',
+    romajiTitle: 'Oishii Raamen',
+    emoji: '🍜',
+    estimatedMinutes: 3,
+    summary: 'Una visita a una tienda pequeña de ramen cerca de la estación.',
+    paragraphs: [
+      {
+        japanese: 'えきの 近くに 小さい ラーメン屋 が あります。',
+        kanaOnly: 'えきの ちかくに ちいさい ラーメンや が あります。',
+        romaji: 'Eki no chikaku ni chiisai raamen-ya ga arimasu.',
+        spanish: 'Cerca de la estación hay una pequeña tienda de ramen.',
+        audioText: 'えきのちかくにちいさいラーメンやがあります。'
+      },
+      {
+        japanese: 'きょう ともだちと その 店へ 行きました。人は 多かった です。',
+        kanaOnly: 'きょう ともだちと その みせへ いきました。ひとは おおかった です。',
+        romaji: 'Kyou tomodachi to sono mise e ikimashita. Hito wa ookatta desu.',
+        spanish: 'Hoy fui a esa tienda con un amigo. Había mucha gente.',
+        audioText: 'きょうともだちとそのみせへいきました。ひとはおおかったです。'
+      },
+      {
+        japanese: 'あつい ラーメンは とても おいしかった です。また 来たい です。',
+        kanaOnly: 'あつい ラーメンは とても おいしかった です。また きたい です。',
+        romaji: 'Atsui raamen wa totemo oishikatta desu. Mata kitai desu.',
+        spanish: 'El ramen caliente estuvo muy delicioso. Quiero volver otra vez.',
+        audioText: 'あついラーメンはとてもおいしかったです。またきたいです。'
+      }
+    ],
+    questions: [
+      {
+        prompt: '¿Dónde está la tienda de ramen?',
+        options: ['Cerca de la estación (えきの ちかく)', 'Dentro de la escuela', 'Lejos de la ciudad'],
+        correctIndex: 0,
+        explanation: '「えきの 近くに」 significa "Cerca de la estación".'
+      },
+      {
+        prompt: '¿Cómo estaba el restaurante cuando fueron?',
+        options: ['Vacío', 'Con mucha gente (おおい)', 'Cerrado'],
+        correctIndex: 1,
+        explanation: '「人は 多かった です」 indica que había mucha gente.'
+      }
+    ]
+  },
+  {
+    id: 'story-16-dog-walk',
+    level: 8,
+    difficultyLabel: 'Fácil',
+    jlptTag: 'Genki L4–L6 · N5',
+    title: 'Paseo con Pochi',
+    japaneseTitle: 'ぽちの さんぽ',
+    romajiTitle: 'Pochi no Sanpo',
+    emoji: '🐕',
+    estimatedMinutes: 3,
+    summary: 'Un paseo matutino por el río con un perro muy juguetón.',
+    paragraphs: [
+      {
+        japanese: '毎朝 六時に いぬの ぽち と 川の そばを 歩きます。',
+        kanaOnly: 'まいあさ ろくじに いぬの ぽち と かわの そばを あるきます。',
+        romaji: 'Maiasa rokuji ni inu no Pochi to kawa no soba o arukimasu.',
+        spanish: 'Todas las mañanas a las seis camino junto al río con mi perro Pochi.',
+        audioText: 'まいあさろくじにいぬのぽちとかわのそばをあるきます。'
+      },
+      {
+        japanese: 'ぽちは 走る のが 好き です。ときどき ボールで あそびます。',
+        kanaOnly: 'ぽちは はしる のが すき です。ときどき ボールで あそびます。',
+        romaji: 'Pochi wa hashiru no ga suki desu. Tokidoki booru de asobimasu.',
+        spanish: 'A Pochi le gusta correr. A veces juega con una pelota.',
+        audioText: 'ぽちははしるのがすきです。ときどきボールであそびます。'
+      },
+      {
+        japanese: 'うちへ 帰ってから、ぽちは すぐ お水を 飲みます。',
+        kanaOnly: 'うちへ かえってから、ぽちは すぐ おみずを のみます。',
+        romaji: 'Uchi e kaette kara, Pochi wa sugu omizu o nomimasu.',
+        spanish: 'Después de volver a casa, Pochi bebe agua enseguida.',
+        audioText: 'うちへかえってから、ぽちはすぐおみずをのみます。'
+      }
+    ],
+    questions: [
+      {
+        prompt: '¿A qué hora salen a caminar todas las mañanas?',
+        options: ['A las 6:00 (ろくじ)', 'A las 8:00', 'A las 10:00'],
+        correctIndex: 0,
+        explanation: '「毎朝 六時に」 significa "Todas las mañanas a las seis".'
+      },
+      {
+        prompt: '¿Qué hace Pochi después de regresar a casa?',
+        options: ['Come pan', 'Bebe agua enseguida (おみずを のみます)', 'Ladra en la puerta'],
+        correctIndex: 1,
+        explanation: '「すぐ お水を 飲みます」 significa "Bebe agua enseguida".'
+      }
+    ]
+  },
+  {
+    id: 'story-17-onsen',
+    level: 10,
+    difficultyLabel: 'Medio',
+    jlptTag: 'Genki L9–L11 · N5/N4',
+    title: 'Noche en el Onsen',
+    japaneseTitle: '温泉の 夜',
+    romajiTitle: 'Onsen no Yoru',
+    emoji: '♨️',
+    estimatedMinutes: 4,
+    summary: 'Una escapada relajante a las aguas termales de Hakone con vistas a la montaña.',
+    paragraphs: [
+      {
+        japanese: '先月、かぞくと 箱根の 温泉へ 行く ことが できました。',
+        kanaOnly: 'せんげつ、かぞくと はこねの おんせんへ いく ことが できました。',
+        romaji: 'Sengetsu, kazoku to Hakone no onsen e iku koto ga dekimashita.',
+        spanish: 'El mes pasado pude ir con mi familia a las aguas termales de Hakone.',
+        audioText: 'せんげつ、かぞくとはこねのおんせんへいくことができました。'
+      },
+      {
+        japanese: '外に ある お風呂に 入って みました。お湯は あたたかくて 気持ちが よかったです。',
+        kanaOnly: 'そとに ある おふろに はいって みました。おゆは あたたかくて きもちが よかったです。',
+        romaji: 'Soto ni aru ofuro ni haitte mimashita. Oyu wa atatakakute kimochi ga yokatta desu.',
+        spanish: 'Probé entrar al baño al aire libre. El agua estaba tibia y se sentía muy agradable.',
+        audioText: 'そとにあるおふろにはいってみました。おゆはあたたかくてきもちがよかったです。'
+      },
+      {
+        japanese: '夜ごはんの あとで、ゆかたを 着て しずかな 町を さんぽしました。',
+        kanaOnly: 'よるごはんの あとで、ゆかたを きて しずかな まちを さんぽしました。',
+        romaji: 'Yorugohan no ato de, yukata o kite shizuka na machi o sanpo shimashita.',
+        spanish: 'Después de la cena, me puse una yukata y paseé por el pueblo tranquilo.',
+        audioText: 'よるごはんのあとで、ゆかたをきてしずかなまちをさんぽしました。'
+      }
+    ],
+    questions: [
+      {
+        prompt: '¿Qué probó hacer en el onsen?',
+        options: ['Entrar al baño al aire libre (そとに ある おふろ)', 'Escalar una montaña de noche', 'Nadar en una piscina fría'],
+        correctIndex: 0,
+        explanation: '「外に ある お風呂に 入って みました」 significa "Probé entrar al baño al aire libre".'
+      },
+      {
+        prompt: '¿Qué hizo después de cenar?',
+        options: ['Se durmió temprano', 'Se puso yukata y paseó por el pueblo', 'Vio televisión en la habitación'],
+        correctIndex: 1,
+        explanation: '「ゆかたを 着て しずかな 町を さんぽしました」.'
+      }
+    ]
+  },
+  {
+    id: 'story-18-urashima',
+    level: 11,
+    difficultyLabel: 'Medio',
+    jlptTag: 'Cuento Clásico · N5/N4',
+    title: 'Urashima Tarō',
+    japaneseTitle: '浦島太郎',
+    romajiTitle: 'Urashima Tarou',
+    emoji: '🐢',
+    estimatedMinutes: 4,
+    summary: 'El famoso pescador que salvó a una tortuga y visitó el palacio bajo el mar.',
+    paragraphs: [
+      {
+        japanese: 'むかし、浦島太郎という やさしい 人が いじめられていた かめを たすけて あげました。',
+        kanaOnly: 'むかし、うらしまたろうという やさしい ひとが いじめられていた かめを たすけて あげました。',
+        romaji: 'Mukashi, Urashima Tarou to iu yasashii hito ga ijimerarete ita kame o tasukete agemashita.',
+        spanish: 'Hace mucho tiempo, un hombre amable llamado Urashima Tarō rescató a una tortuga que estaba siendo molestada.',
+        audioText: 'むかし、うらしまたろうというやさしいひとがいじめられていたかめをたすけてあげました。'
+      },
+      {
+        japanese: 'お礼に、かめは 太郎を 海の 下に ある きれいな お城へ つれて 行って くれました。',
+        kanaOnly: 'おれいに、かめは たろうを うみの したに ある きれいな おしろへ つれて いって くれました。',
+        romaji: 'Orei ni, kame wa Tarou o umi no shita ni aru kirei na oshiro e tsurete itte kuremashita.',
+        spanish: 'En agradecimiento, la tortuga llevó a Tarō a un hermoso castillo bajo el mar.',
+        audioText: 'おれいに、かめはたろうをうみのしたにあるきれいなおしろへつれていってくれました。'
+      },
+      {
+        japanese: '楽しい 時間を すごしてから 帰ると、村では もう 長い 年月が たっていました。',
+        kanaOnly: 'たのしい じかんを すごしてから かえると、むらでは もう ながい としつきが たっていました。',
+        romaji: 'Tanoshii jikan o sugoshite kara kaeru to, mura de wa mou nagai toshitsuki ga tatte imashita.',
+        spanish: 'Cuando regresó después de pasar un tiempo divertido, en la aldea ya habían pasado muchos años.',
+        audioText: 'たのしいじかんをすごしてからかえると、むらではもうながいとしつきがたっていました。'
+      }
+    ],
+    questions: [
+      {
+        prompt: '¿A quién ayudó Urashima Tarō al inicio?',
+        options: ['A un pájaro', 'A una tortuga (かめ)', 'A un zorro'],
+        correctIndex: 1,
+        explanation: '「かめを たすけて あげました」 significa "Rescató a una tortuga".'
+      },
+      {
+        prompt: '¿Qué había pasado en su aldea cuando regresó?',
+        options: ['Habían pasado muchos años', 'Había nevado todo el verano', 'El castillo estaba en el bosque'],
+        correctIndex: 0,
+        explanation: '「もう 長い 年月が たっていました」 significa que ya habían pasado muchos años.'
+      }
+    ]
+  },
+  {
+    id: 'story-19-festival',
+    level: 14,
+    difficultyLabel: 'Avanzado',
+    jlptTag: 'Genki L15–L18 · N4',
+    title: 'El festival de verano',
+    japaneseTitle: '夏祭りの 約束',
+    romajiTitle: 'Natsumatsuri no Yakusoku',
+    emoji: '🏮',
+    estimatedMinutes: 5,
+    summary: 'Fuegos artificiales, puestos de comida y un pequeño imprevisto resuelto con calma.',
+    paragraphs: [
+      {
+        japanese: 'あしたは 待ちに 待った 夏祭り なので、今日のうちに ゆかたを 用意して おきました。',
+        kanaOnly: 'あしたは まちに まった なつまつり なので、きょうのうちに ゆかたを よういして おきました。',
+        romaji: 'Ashita wa machi ni matta natsumatsuri na node, kyou no uchi ni yukata o youi shite okimashita.',
+        spanish: 'Como mañana es el tan esperado festival de verano, dejé preparada mi yukata hoy mismo.',
+        audioText: 'あしたはまちにまったなつまつりなので、きょうのうちにゆかたをよういしておきました。'
+      },
+      {
+        japanese: 'ところが、会場へ 着いた ばかり なのに、急に 雨が ふりだして しまいました。',
+        kanaOnly: 'ところが、かいじょうへ ついた ばかり なのに、きゅうに あめが ふりだして しまいました。',
+        romaji: 'Tokoroga, kaijou e tsuita bakari nanoni, kyuu ni ame ga furidashite shimaimashita.',
+        spanish: 'Sin embargo, a pesar de que acabábamos de llegar al recinto, de repente empezó a llover.',
+        audioText: 'ところが、かいじょうへついたばかりなのに、きゅうにあめがふりだしてしまいました。'
+      },
+      {
+        japanese: 'でも 十分 ほど で 雨は やんで、きれいな 花火を 見る ことが できました。',
+        kanaOnly: 'でも じゅっぷん ほど で あめは やんで、きれいな はなびを みる ことが できました。',
+        romaji: 'Demo juppun hodo de ame wa yande, kirei na hanabi o miru koto ga dekimashita.',
+        spanish: 'Pero en unos diez minutos la lluvia paró y pudimos ver unos hermosos fuegos artificiales.',
+        audioText: 'でもじゅっぷんほどであめはやんで、きれいなはなびをみることができました。'
+      }
+    ],
+    questions: [
+      {
+        prompt: '¿Qué preparó con anticipación antes del festival?',
+        options: ['Su yukata (ゆかた)', 'Una cámara nueva', 'Un paraguas grande'],
+        correctIndex: 0,
+        explanation: '「ゆかたを 用意して おきました」 (Dejó preparada su yukata).'
+      },
+      {
+        prompt: '¿Qué ocurrió diez minutos después de que empezara a llover?',
+        options: ['Se canceló el festival', 'Paró la lluvia y pudieron ver los fuegos artificiales', 'Se fueron a cenar'],
+        correctIndex: 1,
+        explanation: '「雨は やんで、きれいな 花火を 見る ことが できました」.'
+      }
+    ]
+  },
+  {
+    id: 'story-20-kasa',
+    level: 15,
+    difficultyLabel: 'Avanzado',
+    jlptTag: 'Cuento Clásico · N4+',
+    title: 'Los sombreros de paja (Kasajizō)',
+    japaneseTitle: '笠地蔵',
+    romajiTitle: 'Kasajizou',
+    emoji: '⛄',
+    estimatedMinutes: 5,
+    summary: 'Un cuento tradicional de invierno sobre la generosidad y una sorpresa en Año Nuevo.',
+    paragraphs: [
+      {
+        japanese: 'お正月の 前日、おじいさんは 売る つもりだった 笠が 一つも 売れなくて こまって いました。',
+        kanaOnly: 'おしょうがつの ぜんじつ、おじいさんは うる つもりだった かさが ひとつも うれなくて こまって いました。',
+        romaji: 'Oshougatsu no zenjitsu, ojiisan wa uru tsumori datta kasa ga hitotsu mo urenakute komatte imashita.',
+        spanish: 'La víspera de Año Nuevo, el anciano estaba preocupado porque no se vendió ni uno solo de los sombreros de paja que planeaba vender.',
+        audioText: 'おしょうがつのぜんじつ、おじいさんはうるつもりだったかさがひとつもうれなくてこまっていました。'
+      },
+      {
+        japanese: '帰り道、雪に うたれながら 立っている お地蔵さまを 見て、自分の 笠を かぶせて あげました。',
+        kanaOnly: 'かえりみち、ゆきに うたれながら たっている おじぞうさまを みて、じぶんの かさを かぶせて あげました。',
+        romaji: 'Kaerimichi, yuki ni utarenagara tatte iru ojizousama o mite, jibun no kasa o kabusete agemashita.',
+        spanish: 'De camino a casa, al ver a las estatuas Jizō de pie bajo la nieve, les puso sus propios sombreros.',
+        audioText: 'かえりみち、ゆきにうたれながらたっているおじぞうさまをみて、じぶんのかさをかぶせてあげました。'
+      },
+      {
+        japanese: 'その 夜、家の 外で お地蔵さまたちが お礼に おもちや ごちそうを 運んで きて くれました。',
+        kanaOnly: 'その よる、いえの そとで おじぞうさまたちが おれいに おもちや ごちそうを はこんで きて くれました。',
+        romaji: 'Sono yoru, ie no soto de ojizousamatachi ga orei ni omochi ya gochisou o hakonde kite kuremashita.',
+        spanish: 'Esa noche, afuera de la casa, las estatuas Jizō les trajeron mochi y un banquete en agradecimiento.',
+        audioText: 'そのよる、いえのそとでおじぞうさまたちがおれいにおもちやごちそうをはこんできてくれました。'
+      }
+    ],
+    questions: [
+      {
+        prompt: '¿Por qué estaba preocupado el anciano al inicio?',
+        options: ['No pudo vender ni un sombrero de paja', 'Perdió su dinero en el río', 'Olvidó el camino a casa'],
+        correctIndex: 0,
+        explanation: '「笠が 一つも 売れなくて こまって いました」.'
+      },
+      {
+        prompt: '¿Qué hicieron las estatuas Jizō esa noche?',
+        options: ['Le devolvieron los sombreros', 'Le trajeron mochi y comida en agradecimiento', 'Cantaron hasta el amanecer'],
+        correctIndex: 1,
+        explanation: '「お礼に おもちや ごちそうを 運んで きて くれました」.'
+      }
+    ]
   }
 ];

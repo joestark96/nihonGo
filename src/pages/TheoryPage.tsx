@@ -174,7 +174,7 @@ export const TheoryPage: React.FC<TheoryPageProps> = ({
           buttonClassName="w-full flex items-center justify-between gap-2 bg-white dark:bg-[#18272e] border-2 border-duo-gray-300 dark:border-[#283842] hover:border-indigo-500 focus:border-indigo-500 rounded-2xl py-3 px-4 text-xs md:text-sm font-black text-gray-800 dark:text-gray-100 shadow-[0_4px_0_0_#e5e5e5] dark:shadow-none focus:outline-none transition-all cursor-pointer text-left"
           options={curriculumUnits.map((unit) => {
             const unlocked = isUnitUnlocked(unit.id);
-            const baseLabel = unit.id === 0 ? 'Unidad 0: Alfabetos Kana' : `Lección ${unit.id}: ${unit.title}`;
+            const baseLabel = unit.id === 0 ? 'Unidad 0: Alfabetos Kana' : unit.title;
             return {
               value: unit.id,
               label: unlocked ? baseLabel : `🔒 ${baseLabel}`,

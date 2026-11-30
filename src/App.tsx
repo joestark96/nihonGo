@@ -20,6 +20,7 @@ import { MasteryPage } from './pages/MasteryPage';
 import { JlptTowerPage } from './pages/JlptTowerPage';
 import { ConjugationPage } from './pages/ConjugationPage';
 import { ExplorePage } from './components/Explore/ExplorePage';
+import { applyAppTheme, getActiveTheme } from './utils/appThemes';
 import { JapanMapView } from './components/Explore/JapanMapView';
 import { StoriesView } from './components/Explore/StoriesView';
 import { GlobalDownloadBanner } from './components/Audio/GlobalDownloadBanner';
@@ -93,6 +94,10 @@ export const App: React.FC = () => {
   const ionContentRef = useRef<HTMLIonContentElement>(null);
 
   useAndroidBackNavigation(activeTab, setActiveTab);
+
+  useEffect(() => {
+    applyAppTheme(getActiveTheme());
+  }, []);
 
   // Gestión de scroll: resetear al inicio si nos movemos a otra pestaña distinta del roadmap
   useEffect(() => {

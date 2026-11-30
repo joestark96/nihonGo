@@ -71,3 +71,94 @@ html.dark ion-content {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ========================================================= */
+/* TEMAS DE CULTURA JAPONESA (和風テーマ)                    */
+/* ========================================================= */
+html[data-app-theme] body,
+html[data-app-theme] ion-app {
+  background-color: var(--theme-bg) !important;
+}
+
+html[data-app-theme] ion-content {
+  --background: var(--theme-bg) !important;
+}
+
+html[data-app-theme] .bg-duo-green {
+  background-color: var(--theme-accent) !important;
+}
+html[data-app-theme] .text-duo-green {
+  color: var(--theme-accent) !important;
+}
+html[data-app-theme] .border-duo-green {
+  border-color: var(--theme-accent) !important;
+}
+html[data-app-theme] .bg-duo-blue {
+  background-color: var(--theme-secondary) !important;
+}
+html[data-app-theme] .text-duo-blue {
+  color: var(--theme-secondary) !important;
+}
+html[data-app-theme] .border-duo-blue {
+  border-color: var(--theme-secondary) !important;
+}
+
+/* 🌸 Primavera Sakura */
+html[data-app-theme="sakura"] {
+  --theme-bg: #fff5f8;
+  --theme-accent: #ec4899;
+  --theme-secondary: #f43f5e;
+}
+html.dark[data-app-theme="sakura"] {
+  --theme-bg: #1f1219;
+  --theme-accent: #f472b6;
+  --theme-secondary: #fb7185;
+}
+
+/* 🍵 Jardín Matcha */
+html[data-app-theme="matcha"] {
+  --theme-bg: #f3faf5;
+  --theme-accent: #10b981;
+  --theme-secondary: #65a30d;
+}
+html.dark[data-app-theme="matcha"] {
+  --theme-bg: #0f1f19;
+  --theme-accent: #34d399;
+  --theme-secondary: #a3e635;
+}
+
+/* 🦊 Santuario Kitsune */
+html[data-app-theme="kitsune"] {
+  --theme-bg: #fff7f5;
+  --theme-accent: #ef4444;
+  --theme-secondary: #f59e0b;
+}
+html.dark[data-app-theme="kitsune"] {
+  --theme-bg: #211212;
+  --theme-accent: #f87171;
+  --theme-secondary: #fbbf24;
+}
+
+/* 🌊 Ola Ukiyo-e (Aizome) */
+html[data-app-theme="indigo"] {
+  --theme-bg: #f3f7ff;
+  --theme-accent: #2563eb;
+  --theme-secondary: #0284c7;
+}
+html.dark[data-app-theme="indigo"] {
+  --theme-bg: #0e1828;
+  --theme-accent: #60a5fa;
+  --theme-secondary: #38bdf8;
+}
+
+/* 🏮 Neón de Tokio */
+html[data-app-theme="night-tokyo"] {
+  --theme-bg: #f6f4ff;
+  --theme-accent: #06b6d4;
+  --theme-secondary: #c026d3;
+}
+html.dark[data-app-theme="night-tokyo"] {
+  --theme-bg: #120f24;
+  --theme-accent: #22d3ee;
+  --theme-secondary: #e879f9;
+}
