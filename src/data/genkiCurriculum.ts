@@ -2178,7 +2178,7 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "t4-yo",
-                "text": "よじ (yoji - irregular)",
+                "text": "よじ (yoji)",
                 "isCorrect": true
               },
               {
@@ -2705,7 +2705,7 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "age-hatachi",
-                "text": "はたち (hatachi - lectura especial tradicional)",
+                "text": "はたち (hatachi)",
                 "isCorrect": true
               },
               {
@@ -3927,16 +3927,16 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "k1",
-                "text": "これ (kore - cerca de quien habla)",
+                "text": "これ (kore)",
                 "isCorrect": true
               },
               {
                 "id": "k2",
-                "text": "それ (sore - cerca del oyente)"
+                "text": "それ (sore)"
               },
               {
                 "id": "k3",
-                "text": "あれ (are - lejos de ambos)"
+                "text": "あれ (are)"
               }
             ],
             "correctAnswerId": "k1",
@@ -3972,7 +3972,7 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "a1",
-                "text": "あれ (are - lejos de ambos)",
+                "text": "あれ (are)",
                 "isCorrect": true
               },
               {
@@ -4189,7 +4189,7 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "h3-san",
-                "text": "さんびゃく (sanbyaku - con dakuten)",
+                "text": "さんびゃく (sanbyaku)",
                 "isCorrect": true
               },
               {
@@ -4323,7 +4323,7 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "buy-kore",
-                "text": "これをください (Kore o kudasai - Deme esto por favor)",
+                "text": "これをください (Kore o kudasai)",
                 "isCorrect": true
               },
               {
@@ -4607,7 +4607,7 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "part-ne",
-                "text": "おいしいですね (Oishii desu ne - buscando acuerdo)",
+                "text": "おいしいですね (Oishii desu ne)",
                 "isCorrect": true
               },
               {
@@ -4629,7 +4629,7 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "part-yo2",
-                "text": "たかいですよ (Takai desu yo - informando con certeza)",
+                "text": "たかいですよ (Takai desu yo)",
                 "isCorrect": true
               },
               {
@@ -6906,12 +6906,12 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "ex4-v-i",
-                "text": "います (imasu - para seres vivos y animales animados)",
+                "text": "います (imasu)",
                 "isCorrect": true
               },
               {
                 "id": "ex4-v-a",
-                "text": "あります (arimasu - solo para objetos inanimados)"
+                "text": "あります (arimasu)"
               }
             ],
             "correctAnswerId": "ex4-v-i",
@@ -6924,7 +6924,7 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "ex4-v-a2",
-                "text": "あります (arimasu - para cosas inanimadas y plantas)",
+                "text": "あります (arimasu)",
                 "isCorrect": true
               },
               {
@@ -8288,7 +8288,7 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "ii-yoku",
-                "text": "よくないです (yokunai desu - de su raíz antigua よい)",
+                "text": "よくないです (yokunai desu)",
                 "isCorrect": true
               },
               {
@@ -8625,7 +8625,7 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "mashou-offer",
-                "text": "にもつを持ちましょうか (Mochimashou ka - ofreciendo ayuda proactiva)",
+                "text": "にもつを持ちましょうか (Mochimashou ka)",
                 "isCorrect": true
               },
               {
@@ -9497,7 +9497,7 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "te-iku-exc",
-                "text": "いって (itte - con tsu pequeño って, no iite)",
+                "text": "いって (itte)",
                 "isCorrect": true
               },
               {
@@ -10818,7 +10818,7 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "st-kek",
-                "text": "けっこんしています (kekkon shite imasu - estado continuo)",
+                "text": "けっこんしています (kekkon shite imasu)",
                 "isCorrect": true
               },
               {
@@ -10840,7 +10840,7 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "st-shir-neg",
-                "text": "しりません (shirimasen - ¡NUNCA shitte imasen!)",
+                "text": "しりません (shirimasen)",
                 "isCorrect": true
               },
               {
@@ -16240,7 +16240,7 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "ndes-rule",
-                "text": "あたまがいたいんです (Atama ga itai n desu - con modo explicativo んです)",
+                "text": "あたまがいたいんです (Atama ga itai n desu)",
                 "isCorrect": true
               },
               {
@@ -17268,7 +17268,7 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "pot-hanaseru",
-                "text": "はなせる (hanaseru - sonido -u cambia a -e + る)",
+                "text": "はなせる (hanaseru)",
                 "isCorrect": true
               },
               {
@@ -18277,11 +18277,11 @@ export const genkiCurriculum: Unit[] = [
               },
               {
                 "id": "cnt-satsu",
-                "text": "〜さつ (冊 - para libros)"
+                "text": "〜さつ (冊)"
               },
               {
                 "id": "cnt-hiki",
-                "text": "〜ひき (匹 - para animales pequeños)"
+                "text": "〜ひき (匹)"
               }
             ],
             "correctAnswerId": "cnt-hon",
@@ -19452,7 +19452,7 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "vol-ikou",
-                "text": "いこう (ikou - el sonido -u pasa a la columna -o + う)",
+                "text": "いこう (ikou)",
                 "isCorrect": true
               },
               {
@@ -23734,7 +23734,7 @@ export const genkiCurriculum: Unit[] = [
               },
               {
                 "id": "u19-tsuma",
-                "text": "つま (妻 / tsuma - solo para la propia esposa)"
+                "text": "つま (妻 / tsuma)"
               },
               {
                 "id": "u19-haha",
