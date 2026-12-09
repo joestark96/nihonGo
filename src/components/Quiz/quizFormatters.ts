@@ -115,14 +115,19 @@ export function formatQuizOptionText(
 
   // 4. Universal anti-giveaway rule
   if (allOptions && allOptions.length >= 2) {
-    const parenCount = allOptions.filter(o => /\([^)]+\)|（[^）]+）/.test(o.text)).length;
-    if (parenCount > 0 && parenCount < allOptions.length && /\([^)]+\)|（[^）]+）/.test(cleaned)) {
-      const candidate = cleaned
+    const stripParens = (s: string) =>
+      s
         .replace(/\s*\([^)]+\)/g, '')
         .replace(/\s*（[^）]+）/g, '')
         .replace(/\s+\./g, '.')
         .trim();
-      if (candidate.length >= 2) {
+
+    const parenCount = allOptions.filter(o => /\([^)]+\)|（[^）]+）/.test(o.text)).length;
+    if (parenCount > 0 && parenCount < allOptions.length && /\([^)]+\)|（[^）]+）/.test(cleaned)) {
+      const candidate = stripParens(cleaned);
+      const strippedAll = allOptions.map(o => stripParens(o.text).toLowerCase());
+      const wouldCollide = strippedAll.filter(x => x === candidate.toLowerCase()).length > 1;
+      if (candidate.length >= 2 && !wouldCollide) {
         cleaned = candidate;
       }
     }
