@@ -87,7 +87,7 @@ export const ReadingsPage: React.FC<ReadingsPageProps> = ({ units, showRomaji = 
   const [selectedUnitId, setSelectedUnitId] = useState<number>(readingUnits[0]?.id || 1);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeFilter, setActiveFilter] = useState<'all' | 'dialogues' | 'passages'>('all');
-  const [showTranslation, setShowTranslation] = useState<boolean>(true);
+  const [showTranslation, setShowTranslation] = useState<boolean>(false);
   const [activeLineKey, setActiveLineKey] = useState<string | null>(null);
   const [revealedQuestions, setRevealedQuestions] = useState<Record<string, boolean>>({});
   const [isPodcastPlaying, setIsPodcastPlaying] = useState<boolean>(false);

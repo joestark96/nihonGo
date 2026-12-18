@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Map, BookOpen, Layers, BookA, MessageSquare, Languages, PenTool, Mic, User, ChevronUp, Library, Check, Target, Trophy, Gamepad2, MapPin, BookMarked, Table2 } from 'lucide-react';
+import { Map, BookOpen, Layers, BookA, MessageSquare, Languages, PenTool, Mic, User, ChevronUp, Library, Check, Target, Trophy, Gamepad2, MapPin, BookMarked, Table2, Plane } from 'lucide-react';
 import { sound } from '../services/sound';
 
-export type NavTab = 'roadmap' | 'theory' | 'flashcards' | 'kanas' | 'readings' | 'vocabulary' | 'conjugation' | 'writing' | 'speaking' | 'profile' | 'mastery' | 'jlpt' | 'games' | 'japan-map' | 'stories';
+export type NavTab = 'roadmap' | 'theory' | 'flashcards' | 'kanas' | 'readings' | 'vocabulary' | 'conjugation' | 'writing' | 'speaking' | 'profile' | 'mastery' | 'jlpt' | 'games' | 'japan-map' | 'stories' | 'travel';
 
 interface BottomNavProps {
   activeTab: NavTab;
@@ -96,6 +96,13 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabChange }) 
       subtitle: '8 regiones, cultura y sellos (駅スタンプ)',
       icon: MapPin,
       badgeColor: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-400/30'
+    },
+    {
+      id: 'travel',
+      label: 'Modo Viaje',
+      subtitle: 'Frases esenciales en Japón + pantalla grande',
+      icon: Plane,
+      badgeColor: 'bg-orange-500/15 text-orange-600 dark:text-orange-400 border-orange-400/30'
     },
     {
       id: 'mastery',

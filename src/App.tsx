@@ -19,6 +19,7 @@ import { ProfilePage } from './pages/ProfilePage';
 import { MasteryPage } from './pages/MasteryPage';
 import { JlptTowerPage } from './pages/JlptTowerPage';
 import { ConjugationPage } from './pages/ConjugationPage';
+import { TravelModePage } from './pages/TravelModePage';
 import { ExplorePage } from './components/Explore/ExplorePage';
 import { applyAppTheme, getActiveTheme } from './utils/appThemes';
 import { JapanMapView } from './components/Explore/JapanMapView';
@@ -780,6 +781,9 @@ export const App: React.FC = () => {
             )}
             {activeTab === 'conjugation' && (
               <ConjugationPage showRomaji={profile.showRomaji} onAwardReward={handleClaimQuestReward} />
+            )}
+            {activeTab === 'travel' && (
+              <TravelModePage showRomaji={profile.showRomaji} />
             )}
             {activeTab === 'profile' && (
               <ProfilePage
