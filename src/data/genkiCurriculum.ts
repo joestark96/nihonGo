@@ -8266,12 +8266,12 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "i-neg-rule",
-                "text": "Se quita la última 「い」 y se añade 「くないです」(さむくないです)",
+                "text": "さむくないです",
                 "isCorrect": true
               },
               {
                 "id": "i-neg-ja",
-                "text": "Se añade じゃありません: さむいじゃありません"
+                "text": "さむいじゃありません"
               },
               {
                 "id": "i-neg-nai",
@@ -8514,16 +8514,16 @@ export const genkiCurriculum: Unit[] = [
             "options": [
               {
                 "id": "suki-ga",
-                "text": "La partícula が (ga): [Cosa] が すきです",
+                "text": "La partícula が",
                 "isCorrect": true
               },
               {
                 "id": "suki-wo",
-                "text": "La partícula を (wo)"
+                "text": "La partícula を"
               },
               {
                 "id": "suki-ni",
-                "text": "La partícula に (ni)"
+                "text": "La partícula に"
               }
             ],
             "correctAnswerId": "suki-ga",

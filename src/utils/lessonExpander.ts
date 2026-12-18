@@ -326,7 +326,7 @@ export function expandLessonExercises(node: LessonNode, unit?: Unit, targetCount
         type: idx % 2 === 0 ? 'listening' : 'multiple-choice',
         prompt: idx % 2 === 0 ? 'Escucha la palabra y selecciona su significado:' : `¿Qué significa la palabra 「${v.japanese}」?`,
         promptSub: v.furigana !== v.japanese ? v.furigana : undefined,
-        japaneseVoiceText: v.japanese,
+        japaneseVoiceText: v.audioText || v.furigana || v.japanese,
         options,
         correctAnswerId: correctOpt.id,
         explanation: `「${v.japanese}」 (${v.romaji}) significa "${v.spanish}".`

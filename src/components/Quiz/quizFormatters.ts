@@ -131,6 +131,20 @@ export function formatQuizOptionText(
         cleaned = candidate;
       }
     }
+
+    // 5. Anti-giveaway colon rule: if only 1 option has a trailing ": example", strip it
+    const colonCount = allOptions.filter(o => /:\s+\S/.test(o.text)).length;
+    if (colonCount === 1 && /:\s+\S/.test(cleaned)) {
+      const beforeColon = cleaned.split(/:\s+/)[0].trim();
+      if (beforeColon.length >= 3) {
+        const wouldCollideColon = allOptions.filter(
+          o => o.text.split(/:\s+/)[0].trim().toLowerCase() === beforeColon.toLowerCase()
+        ).length > 1;
+        if (!wouldCollideColon) {
+          cleaned = beforeColon;
+        }
+      }
+    }
   }
 
   return cleaned.trim();

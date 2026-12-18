@@ -104,6 +104,16 @@ export function splitJapaneseWordOrderToken(rawToken: string): string[] {
     return [token];
   }
 
+  // 0. Split leading demonstratives (この / その / あの / どの) when glued to a noun
+  for (const dem of ['この', 'その', 'あの', 'どの']) {
+    if (body.startsWith(dem) && body.length >= 4) {
+      const rest = body.slice(dem.length);
+      if (KNOWN_JP_WORDS.has(rest) || rest.length >= 3 || /[\u30a0-\u30ff\u4e00-\u9faf]/.test(rest)) {
+        return [dem, ...splitJapaneseWordOrderToken(`${rest}${punct}`)];
+      }
+    }
+  }
+
   // 1. Split glued copulas at the end (ですか / ですね / ですよ / でした / です)
   const copulaPatterns: [RegExp, string[]][] = [
     [/^(.{2,})ですか$/, ['です', 'か']],
