@@ -4,6 +4,8 @@ import { genkiVocabulary } from '../data/vocabularyData';
 import { unitTheories } from '../data/theoryData';
 import { GRADED_STORIES } from '../data/storiesData';
 import { JAPAN_REGIONS } from '../data/japanMapData';
+import { TRAVEL_PHRASES } from '../data/travelPhrasesData';
+import { ALL_VERB_CONJUGATIONS, ALL_ADJ_CONJUGATIONS } from '../data/conjugationData';
 
 export interface StoredAudioRecord {
   key: string;
@@ -333,10 +335,11 @@ class AudioStorageService {
       });
     }
 
-    // 2. Vocabulary words from vocabularyData for this lesson
+    // 2. Vocabulary words & example sentences from vocabularyData for this lesson
     const vocab = genkiVocabulary.filter(v => v.lesson === unitId);
     vocab.forEach(v => {
-      addText('mary', v.furigana || v.japanese);
+      addText('mary', v.audioText || v.furigana || v.japanese);
+      if (v.exampleSentence) addText('mary', v.exampleSentence);
     });
 
     // 3. Study / Theory examples for this unit (Modo Guía & Chat con Sensei)
@@ -349,7 +352,17 @@ class AudioStorageService {
       });
     }
 
-    // 4. Graded Stories & Japan Map vocab (included with Unit 0 / All Units)
+    // 4. Conjugations for verbs & adjectives belonging to this lesson
+    ALL_VERB_CONJUGATIONS.filter(v => (v.lesson ?? 0) === unitId).forEach(v => {
+      addText('mary', v.reading);
+      [...v.forms.formal, ...v.forms.short, ...v.forms.advanced].forEach(f => addText('mary', f.reading));
+    });
+    ALL_ADJ_CONJUGATIONS.filter(a => (a.lesson ?? 0) === unitId).forEach(a => {
+      addText('mary', a.reading);
+      a.forms.forEach(f => addText('mary', f.reading));
+    });
+
+    // 5. Graded Stories, Japan Map vocab & Travel Mode phrases (included with Unit 0 / All Units)
     if (unitId === 0) {
       GRADED_STORIES.forEach(story => {
         story.paragraphs.forEach(p => {
@@ -360,8 +373,26 @@ class AudioStorageService {
         addText('mary', region.cityJapanese);
         region.usefulVocab.forEach(w => addText('mary', w.reading));
       });
+      TRAVEL_PHRASES.forEach(p => {
+        addText('mary', p.furigana);
+      });
     }
 
+    return tasks;
+  }
+
+  public getTravelAudioTasks(): DownloadTaskItem[] {
+    const tasks: DownloadTaskItem[] = [];
+    const seenKeys = new Set<string>();
+    TRAVEL_PHRASES.forEach(p => {
+      const clean = p.furigana.trim();
+      if (!clean) return;
+      const key = getOfflineAudioKey('mary', clean);
+      if (!seenKeys.has(key)) {
+        seenKeys.add(key);
+        tasks.push({ charId: 'mary', voiceId: 'jp_005', text: clean, key });
+      }
+    });
     return tasks;
   }
 
