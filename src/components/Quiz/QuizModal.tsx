@@ -19,6 +19,8 @@ import { SpeakingExercise } from './exercises/SpeakingExercise';
 import { WordOrderExercise } from './exercises/WordOrderExercise';
 import { MatchPairsExercise } from './exercises/MatchPairsExercise';
 import { MultipleChoiceExercise } from './exercises/MultipleChoiceExercise';
+import { TappableJapaneseSentence } from './TappableJapaneseSentence';
+import { enrichLessonWithTranslations, normalizeWordOrderExercise } from './wordOrderUtils';
 
 interface QuizModalProps {
   lesson: LessonNode;
@@ -41,7 +43,11 @@ export const QuizModal: React.FC<QuizModalProps> = ({
   onDeductHeart,
   onPassJumpAhead
 }) => {
-  const [activeExercises, setActiveExercises] = useState<Exercise[]>(lesson.exercises);
+  const [activeExercises, setActiveExercises] = useState<Exercise[]>(() =>
+    isJumpAhead
+      ? lesson.exercises.map(normalizeWordOrderExercise)
+      : enrichLessonWithTranslations(lesson)
+  );
   const exercises = activeExercises;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [mistakenIds, setMistakenIds] = useState<string[]>([]);
@@ -216,7 +222,9 @@ export const QuizModal: React.FC<QuizModalProps> = ({
         .filter((w): w is string => Boolean(w));
       isCorrect =
         selectedWords.length === currentExercise.correctSentence?.length &&
-        selectedWords.every((word, idx) => word === currentExercise.correctSentence![idx]);
+        selectedWords.every(
+          (word, idx) => word.toLowerCase() === currentExercise.correctSentence![idx].toLowerCase()
+        );
     } else if (currentExercise.type === 'match-pairs') {
       isCorrect = matchedPairs.length === (currentExercise.pairs?.length || 0);
     }
@@ -547,22 +555,38 @@ export const QuizModal: React.FC<QuizModalProps> = ({
             </div>
           )}
 
-          {currentExercise.promptSub && currentExercise.type !== 'word-order' && currentExercise.type !== 'listening' && currentExercise.type !== 'speaking' && (
-            <div className="flex items-center gap-2 mt-2">
-              <span className="text-3xl font-bold font-['Noto_Sans_JP'] text-gray-900 dark:text-gray-100 bg-gray-100 dark:bg-gray-800 px-3 py-1.5 rounded-xl border-2 border-gray-200 dark:border-gray-700">
-                {currentExercise.promptSub}
-              </span>
-              {currentExercise.japaneseVoiceText && currentExercise.type !== 'multiple-choice' && (
-                <button
-                  onClick={() => playCurrentExerciseVoice(0.9)}
-                  className="p-2.5 bg-duo-blue text-white rounded-xl shadow-duo-btn-sm active:translate-y-0.5 hover:bg-duo-blue-dark transition-all"
-                  title="Escuchar pronunciación"
-                >
-                  <Volume2 className="w-5 h-5" />
-                </button>
-              )}
-            </div>
-          )}
+          {currentExercise.promptSub &&
+            currentExercise.type !== 'listening' &&
+            currentExercise.type !== 'speaking' &&
+            (currentExercise.type === 'word-order' && /[\u3040-\u30ff\u4e00-\u9faf]/.test(currentExercise.promptSub) ? (
+              <TappableJapaneseSentence
+                key={`tappable-${currentExercise.id}-${currentIndex}`}
+                text={currentExercise.promptSub}
+                showRomaji={userProfile.showRomaji}
+                onPlaySentence={
+                  currentExercise.japaneseVoiceText
+                    ? () => playCurrentExerciseVoice(0.9)
+                    : undefined
+                }
+              />
+            ) : (
+              currentExercise.type !== 'word-order' && (
+                <div className="flex items-center gap-2 mt-2">
+                  <span className="text-3xl font-bold font-['Noto_Sans_JP'] text-gray-900 dark:text-gray-100 bg-gray-100 dark:bg-gray-800 px-3 py-1.5 rounded-xl border-2 border-gray-200 dark:border-gray-700">
+                    {currentExercise.promptSub}
+                  </span>
+                  {currentExercise.japaneseVoiceText && currentExercise.type !== 'multiple-choice' && (
+                    <button
+                      onClick={() => playCurrentExerciseVoice(0.9)}
+                      className="p-2.5 bg-duo-blue text-white rounded-xl shadow-duo-btn-sm active:translate-y-0.5 hover:bg-duo-blue-dark transition-all"
+                      title="Escuchar pronunciación"
+                    >
+                      <Volume2 className="w-5 h-5" />
+                    </button>
+                  )}
+                </div>
+              )
+            ))}
 
           {showAudioButtons && (
             <div className="flex items-center justify-center gap-4 my-6">
